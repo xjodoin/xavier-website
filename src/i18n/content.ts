@@ -29,7 +29,10 @@ export const ui = {
     readMore: 'Learn more',
     backHome: 'Back to home',
     visit: 'Visit',
-    source: 'Source'
+    source: 'Source',
+    copyEmail: 'Copy email',
+    copiedEmail: 'Copied!',
+    openGmail: 'Open in Gmail'
   },
   fr: {
     skip: 'Aller au contenu',
@@ -53,7 +56,10 @@ export const ui = {
     readMore: 'En savoir plus',
     backHome: "Retour à l'accueil",
     visit: 'Visiter',
-    source: 'Code source'
+    source: 'Code source',
+    copyEmail: 'Copier le courriel',
+    copiedEmail: 'Copié!',
+    openGmail: 'Ouvrir dans Gmail'
   }
 } as const;
 
@@ -63,6 +69,16 @@ export const ui = {
 
 export type ServiceId = 'agents' | 'consulting' | 'models';
 
+export const supportedIntegrations = [
+  'Microsoft 365 & SharePoint',
+  'Google Workspace',
+  'HubSpot & Salesforce',
+  'QuickBooks & Acomba',
+  'PostgreSQL & pgvector',
+  'REST APIs & Webhooks',
+  'Model Context Protocol (MCP)'
+] as const;
+
 export type Service = {
   id: ServiceId;
   slug: L<string>;
@@ -71,6 +87,7 @@ export type Service = {
   tagline: L<string>;
   summary: L<string>;
   bullets: L<string[]>;
+  facts: L<{ label: string; value: string }[]>;
   seo: L<{ title: string; description: string }>;
   h1: L<string>;
   intro: L<string>;
@@ -103,14 +120,28 @@ export const services: Service[] = [
       en: ['Email and request triage with drafted replies', 'Assistants that answer from your own documents', 'Data entry from PDFs, invoices and forms'],
       fr: ['Tri des courriels et des demandes, avec réponses préparées', 'Assistants qui répondent à partir de vos propres documents', 'Saisie de données à partir de PDF, de factures et de formulaires']
     },
+    facts: {
+      en: [
+        { label: 'Ideal for', value: 'SMBs · 10–250 staff' },
+        { label: 'First pilot timeline', value: '3–6 weeks' },
+        { label: 'First step', value: 'Free 30-min discovery call' },
+        { label: 'Hosting', value: 'Canada, your cloud, or local' }
+      ],
+      fr: [
+        { label: 'Clientèle cible', value: 'PME · 10 à 250 employés' },
+        { label: 'Premier pilote', value: '3 à 6 semaines' },
+        { label: 'Première étape', value: 'Appel découverte gratuit (30 min)' },
+        { label: 'Hébergement', value: 'Canada, votre nuage ou local' }
+      ]
+    },
     seo: {
       en: {
-        title: "AI Agent Development for SMBs in Montréal & Québec",
+        title: "AI Agent Development for SMBs in Montréal | Xavier Jodoin",
         description:
           "Custom AI agents for Montréal and Québec SMBs: email triage, document assistants, data entry and quotes, wired to your tools, with human approval."
       },
       fr: {
-        title: "Développement d’agents IA pour PME à Montréal et au Québec",
+        title: "Agents IA sur mesure pour PME à Montréal | Xavier Jodoin",
         description:
           "Agents IA sur mesure pour les PME de Montréal et du Québec : tri des courriels, assistants documentaires, saisie et soumissions, avec approbation humaine."
       }
@@ -215,14 +246,28 @@ export const services: Service[] = [
       en: ['Workflow mapping with the people who do the work', 'Ranked opportunities with effort and payback', 'Privacy and Law 25 considerations up front'],
       fr: ['Cartographie des processus avec les personnes qui font le travail', 'Occasions priorisées selon l’effort et le rendement', 'Confidentialité et Loi 25 prises en compte dès le départ']
     },
+    facts: {
+      en: [
+        { label: 'Ideal for', value: 'SMB owners & operations leads' },
+        { label: 'Typical timeline', value: '1–2 weeks' },
+        { label: 'First step', value: 'Free 30-min discovery call' },
+        { label: 'Compliance', value: 'Law 25 / PIA-ready' }
+      ],
+      fr: [
+        { label: 'Clientèle cible', value: 'Dirigeants et opérations en PME' },
+        { label: 'Durée typique', value: '1 à 2 semaines' },
+        { label: 'Première étape', value: 'Appel découverte gratuit (30 min)' },
+        { label: 'Conformité', value: 'Prêt pour la Loi 25 / EFVP' }
+      ]
+    },
     seo: {
       en: {
-        title: "AI Consultant in Montréal: AI Integration for SMBs",
+        title: "Montréal AI Consultant for SMBs | Xavier Jodoin",
         description:
           "Independent Montréal AI consultant: map your workflows, rank AI automation opportunities, choose tools, plan for Law 25 and get a clear roadmap."
       },
       fr: {
-        title: "Consultant en IA à Montréal : intégration de l’IA en PME",
+        title: "Consultant en IA à Montréal pour PME | Xavier Jodoin",
         description:
           "Consultant IA indépendant à Montréal : cartographie des processus, occasions d’automatisation priorisées, choix d’outils, Loi 25 et feuille de route."
       }
@@ -327,14 +372,28 @@ export const services: Service[] = [
       en: ['Image classification and visual inspection', 'Fine-tuning and evaluation of language models', 'On-device and in-browser inference'],
       fr: ["Classification d'images et inspection visuelle", 'Ajustement et évaluation de modèles de langage', 'Inférence sur appareil et dans le navigateur']
     },
+    facts: {
+      en: [
+        { label: 'Ideal for', value: 'Teams with custom data or high volume' },
+        { label: 'Typical timeline', value: '4–8 weeks' },
+        { label: 'First step', value: 'Free 30-min discovery call' },
+        { label: 'Ownership', value: 'You own the weights & code' }
+      ],
+      fr: [
+        { label: 'Clientèle cible', value: 'Équipes avec données propres ou fort volume' },
+        { label: 'Durée typique', value: '4 à 8 semaines' },
+        { label: 'Première étape', value: 'Appel découverte gratuit (30 min)' },
+        { label: 'Propriété', value: 'Poids et code livrés au client' }
+      ]
+    },
     seo: {
       en: {
-        title: "Custom AI & ML Model Development in Montréal",
+        title: "Custom AI & ML Model Development Montréal | Xavier Jodoin",
         description:
           "Custom AI models built in Montréal: computer vision, LLM fine-tuning and evaluation, on-device and WebGPU deployment, with safe rollout and monitoring."
       },
       fr: {
-        title: "Développement de modèles d’IA sur mesure à Montréal",
+        title: "Développement de modèles d’IA à Montréal | Xavier Jodoin",
         description:
           "Modèles d’IA sur mesure à Montréal : vision par ordinateur, ajustement de LLM, déploiement sur appareil et WebGPU, mise en production prudente."
       }
@@ -685,6 +744,8 @@ export const home = {
         { q: 'Where are you located?', a: 'In Montréal. I meet clients on site across Greater Montréal (including Laval and Longueuil) and work remotely with companies elsewhere in Québec and Canada.' },
         { q: 'Do you offer services in French?', a: 'Yes. Meetings, documentation and the agents themselves can be in French, English or both.' },
         { q: 'How do you handle privacy and Law 25?', a: 'Every project starts by identifying the personal information involved and where it will be processed. Options include Canadian hosting, your own cloud account and local models.' },
+        { q: 'How much does an AI project cost?', a: 'Every project starts with a free 30-minute discovery call to review one workflow. After that, you receive a transparent fixed-price quote based on scope, systems to connect and hosting/Law 25 requirements—whether it is a 1–2 week workflow audit, a 3–6 week agent pilot or a custom model. Ongoing model API usage is typically just pennies per task.' },
+        { q: 'Which tools can you integrate with, and do Québec grants apply?', a: 'Agents connect to Microsoft 365, SharePoint, Google Workspace, HubSpot, Salesforce, QuickBooks, Acomba, PostgreSQL and internal APIs (often via MCP). Scoped engagements can also be documented for Québec and Canadian funding programs such as ESSOR / Investissement Québec, Prompt or Scale AI when your business is eligible.' },
         { q: 'How do we start?', a: 'Book a free 30-minute call. We look at one workflow together and I tell you honestly whether AI is worth it there.' }
       ]
     },
@@ -699,7 +760,7 @@ export const home = {
   },
   fr: {
     seo: {
-      title: "Consultant en IA à Montréal | Agents IA pour PME",
+      title: "Consultant IA à Montréal — Agents IA pour PME | Xavier Jodoin",
         description:
           "Consultant en intelligence artificielle à Montréal : agents IA, automatisation des processus et modèles sur mesure pour les PME du Québec. Appel gratuit."
     },
@@ -783,6 +844,8 @@ export const home = {
         { q: 'Où êtes-vous situé?', a: "À Montréal. Je rencontre mes clients sur place dans le Grand Montréal (y compris Laval et Longueuil) et je travaille à distance avec les entreprises ailleurs au Québec et au Canada." },
         { q: 'Offrez-vous vos services en français?', a: 'Oui. Les rencontres, la documentation et les agents eux-mêmes peuvent être en français, en anglais ou dans les deux langues.' },
         { q: 'Comment gérez-vous la confidentialité et la Loi 25?', a: "Chaque projet commence par l'identification des renseignements personnels en jeu et de l'endroit où ils seront traités. Les options incluent l'hébergement au Canada, votre propre compte infonuagique et des modèles locaux." },
+        { q: 'Combien coûte un projet d’IA pour une PME?', a: "Tout projet commence par un appel découverte gratuit de 30 minutes pour examiner un processus. Vous recevez ensuite une soumission transparente à prix fixe selon la portée, les systèmes à brancher et les exigences d'hébergement ou de Loi 25—qu'il s'agisse d'un audit de 1 à 2 semaines, d'un premier agent pilote de 3 à 6 semaines ou d'un modèle sur mesure. L'usage courant des modèles coûte généralement quelques sous par tâche." },
+        { q: 'À quels outils pouvez-vous vous brancher, et existe-t-il des subventions?', a: "Les agents se branchent sur Microsoft 365, SharePoint, Google Workspace, HubSpot, Salesforce, QuickBooks, Acomba, PostgreSQL et vos API internes (souvent via MCP). Les mandats peuvent aussi être structurés pour appuyer vos demandes auprès de programmes comme ESSOR (Investissement Québec), Prompt ou Scale AI selon votre admissibilité." },
         { q: 'Comment commencer?', a: "Réservez un appel gratuit de 30 minutes. On examine un processus ensemble et je vous dis franchement si l'IA en vaut la peine." }
       ]
     },

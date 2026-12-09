@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BlogPost from '../../../components/BlogPost.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { absolute } from '../../../i18n/config';
+import { absolute, blogPostPath, type Alternates } from '../../../i18n/config';
 import { webPage } from '../../../i18n/schema';
 
 export async function getStaticPaths() {
@@ -11,8 +11,20 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props as { post: CollectionEntry<'blog'> };
-const path = `/fr/blogue/${post.slug}/`;
+const path = blogPostPath('fr', post.slug);
 const title = `${post.data.title} | Xavier Jodoin`;
+const wordCount = post.body.trim().split(/\s+/).length;
+const modified = post.data.updatedDate ?? post.data.publishDate;
+
+let alternates: Alternates = { fr: path };
+if (post.data.translationKey && !post.data.noindex) {
+  const peers = await getCollection(
+    'blog',
+    (p) => p.data.lang === 'en' && !p.data.noindex && p.data.translationKey === post.data.translationKey
+  );
+  if (peers[0]) alternates = { en: blogPostPath('en', peers[0].slug), fr: path };
+}
+
 const schema = [
   ...webPage({
     path,
@@ -31,7 +43,11 @@ const schema = [
     headline: post.data.title,
     description: post.data.description,
     datePublished: post.data.publishDate.toISOString(),
-    inLanguage: 'fr' === 'fr' ? 'fr-CA' : 'en-CA',
+    dateModified: modified.toISOString(),
+    wordCount,
+    keywords: post.data.tags,
+    articleSection: 'Consultation et ingénierie IA',
+    inLanguage: 'fr-CA',
     url: absolute(path),
     mainEntityOfPage: { '@id': `${absolute(path)}#webpage` },
     author: { '@id': 'https://xavierjodoin.com/#person' },
@@ -40,6 +56,16 @@ const schema = [
   }
 ];
 ---
-<BaseLayout title={title} description={post.data.description} locale="fr" path={path} type="article" schema={schema} published={post.data.publishDate}>
+<BaseLayout
+  title={title}
+  description={post.data.description}
+  locale="fr"
+  path={path}
+  alternates={alternates}
+  noindex={post.data.noindex}
+  type="article"
+  schema={schema}
+  published={post.data.publishDate}
+>
   <BlogPost locale="fr" post={post} />
 </BaseLayout>

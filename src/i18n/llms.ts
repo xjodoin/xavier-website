@@ -1,21 +1,50 @@
 import { getCollection } from 'astro:content';
-import { absolute, CONTACT_EMAIL, homePath, privacyPath } from './config';
-import { home, openSource, products, servicePath, services } from './content';
+import {
+  BOOKING_URL,
+  CONTACT_EMAIL,
+  absolute,
+  blogPostPath,
+  homePath,
+  llmsPath,
+  privacyPath,
+  type Locale
+} from './config';
+import { home, openSource, products, servicePath, services, supportedIntegrations } from './content';
 
 /**
- * Builds /llms.txt (a short Markdown index, https://llmstxt.org) and
- * /llms-full.txt (the same index plus full service details, FAQs and posts),
- * both from the same content the HTML pages use, so they never drift.
+ * Builds /llms.txt (EN), /fr/llms.txt (FR) and /llms-full.txt (bilingual full index)
+ * directly from the same structured content and blog collection as the HTML pages.
  */
 
-const blogPath = (lang: 'en' | 'fr', slug: string) => (lang === 'fr' ? `/fr/blogue/${slug}/` : `/blog/${slug}/`);
-
 async function sortedPosts() {
-  const posts = await getCollection('blog');
+  const posts = await getCollection('blog', (p) => !p.data.noindex);
   return posts.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
 }
 
-function header() {
+function header(locale: Locale) {
+  if (locale === 'fr') {
+    const fr = home.fr;
+    return `# Xavier Jodoin — Consultant en IA à Montréal, Québec
+
+> Consultant indépendant en intelligence artificielle et développeur d'agents IA basé à Montréal. Aide les PME de Montréal, Laval, Longueuil, de la ville de Québec et d'ailleurs au Québec et au Canada à mettre l'IA au travail : agents IA sur mesure branchés sur vos outils existants, consultation en intégration de l'IA et développement de modèles sur mesure. Service bilingue en français et en anglais. Appel découverte gratuit de 30 minutes.
+
+${fr.about.body.join('\n\n')}
+
+Faits clés :
+
+- Clientèle cible : PME de 10 à 250 employés (distribution, services professionnels, fabrication, milieux réglementés et santé).
+- Territoire : Montréal, Québec, Canada. Sur place dans le Grand Montréal (incluant Laval et Longueuil); à distance partout au Québec et au Canada.
+- Langues : français et anglais.
+- Contact : ${CONTACT_EMAIL}${BOOKING_URL ? ` · Prise de rendez-vous : ${BOOKING_URL}` : ''} (appel gratuit de 30 minutes pour analyser un processus).
+- Formats et délais typiques : Appel découverte gratuit de 30 minutes, puis soumission à prix fixe selon la portée — audit et feuille de route IA (1 à 2 semaines), premier agent IA pilote (3 à 6 semaines) ou modèle sur mesure (4 à 8 semaines).
+- Outils et intégrations : ${supportedIntegrations.join(', ')}.
+- Approche : ${fr.services.principles.join('; ')}.
+- Confidentialité et Loi 25 : chaque mandat commence par l'identification des renseignements personnels et la conformité Loi 25 (EFVP, hébergement au Canada, compte infonuagique du client ou modèles locaux).
+- Preuves en production : 6 produits IA en ligne, plus de 100 dépôts libres, expérience sur des plateformes de santé réglementées.
+- Site Web : ${absolute(homePath.fr)} (français) et ${absolute('/')} (anglais). Version anglaise de ce fichier : ${absolute(llmsPath.en)}.
+`;
+  }
+
   const en = home.en;
   return `# Xavier Jodoin — AI consultant in Montréal, Québec
 
@@ -25,62 +54,95 @@ ${en.about.body.join('\n\n')}
 
 Key facts:
 
+- Ideal clients: SMBs with 10–250 employees (distribution, professional services, manufacturing, regulated and healthcare teams).
 - Location: Montréal, Québec, Canada. On site in Greater Montréal (including Laval and Longueuil); remote across Québec and Canada.
 - Languages: English and French.
-- Contact: ${CONTACT_EMAIL} (free 30-minute call to review one workflow).
+- Contact: ${CONTACT_EMAIL}${BOOKING_URL ? ` · Booking: ${BOOKING_URL}` : ''} (free 30-minute call to review one workflow).
+- Engagement formats & timelines: Free 30-minute discovery call followed by a fixed-price quote based on scope — AI workflow audit (1–2 weeks), first custom AI agent pilot (3–6 weeks), or custom model development (4–8 weeks).
+- Supported tools & integrations: ${supportedIntegrations.join(', ')}.
 - Approach: ${en.services.principles.join('; ')}.
-- Privacy: projects follow Québec's Law 25 (Loi 25); Canadian hosting, the client's own cloud account or local models when needed.
-- Website: ${absolute('/')} (English) and ${absolute(homePath.fr)} (French).
+- Privacy & Law 25: projects follow Québec's Law 25 (Loi 25); Canadian hosting, the client's own cloud account or local models when needed.
+- Production proof: 6 live AI products, 100+ open-source repositories, experience building regulated healthcare platforms.
+- Website: ${absolute('/')} (English) and ${absolute(homePath.fr)} (French). French version of this file: ${absolute(llmsPath.fr)}.
 `;
 }
 
-function serviceList() {
+function serviceList(locale: Locale) {
   return services
-    .map(
-      (s) =>
-        `- [${s.name.en}](${absolute(servicePath(s, 'en'))}): ${s.summary.en} French: [${s.name.fr}](${absolute(servicePath(s, 'fr'))}).`
-    )
+    .map((s) => {
+      const other: Locale = locale === 'fr' ? 'en' : 'fr';
+      const facts = s.facts[locale].map((f) => `${f.label}: ${f.value}`).join(' · ');
+      return `- [${s.name[locale]}](${absolute(servicePath(s, locale))}): ${s.summary[locale]} (${facts}). ${locale === 'fr' ? 'Anglais' : 'French'}: [${s.name[other]}](${absolute(servicePath(s, other))}).`;
+    })
     .join('\n');
 }
 
-function productList() {
-  return products.map((p) => `- [${p.name}](${p.href}): ${p.body.en} Stack: ${p.stack.join(', ')}.`).join('\n');
+function productList(locale: Locale) {
+  return products.map((p) => `- [${p.name}](${p.href}): ${p.body[locale]} Stack: ${p.stack.join(', ')}.`).join('\n');
 }
 
-function ossList() {
-  return openSource.map((o) => `- [${o.name}](${o.href}) (${o.lang}): ${o.body.en}`).join('\n');
+function ossList(locale: Locale) {
+  return openSource.map((o) => `- [${o.name}](${o.href}) (${o.lang}): ${o.body[locale]}`).join('\n');
 }
 
-export async function buildLlmsTxt() {
+export async function buildLlmsTxt(locale: Locale = 'en') {
   const posts = await sortedPosts();
-  const postList = (lang: 'en' | 'fr') =>
+  const postList = (lang: Locale) =>
     posts
       .filter((p) => p.data.lang === lang)
-      .map((p) => `- [${p.data.title}](${absolute(blogPath(lang, p.slug))}): ${p.data.description}`)
+      .map((p) => `- [${p.data.title}](${absolute(blogPostPath(lang, p.slug))}): ${p.data.description}`)
       .join('\n');
 
-  return `${header()}
+  if (locale === 'fr') {
+    return `${header('fr')}
 ## Services
 
-${serviceList()}
+${serviceList('fr')}
 
-## Articles en français (guides for Québec businesses)
+## Guides en français (PME du Québec)
 
 ${postList('fr')}
 
-## English posts
+## Guides en anglais
 
 ${postList('en')}
 
+## Produits IA conçus et exploités en production
+
+${productList('fr')}
+
+## Optionnel
+
+- [Texte complet bilingue pour LLM](${absolute('/llms-full.txt')}): toutes les pages de services, FAQ et articles dans un seul fichier Markdown
+- [Code libre sur GitHub](https://github.com/xjodoin)
+${ossList('fr')}
+- [Politique de confidentialité](${absolute(privacyPath.fr)}) / [Privacy policy](${absolute(privacyPath.en)})
+- [Plan du site](${absolute('/sitemap.xml')})
+`;
+  }
+
+  return `${header('en')}
+## Services
+
+${serviceList('en')}
+
+## English guides (Québec & Canadian SMBs)
+
+${postList('en')}
+
+## Articles en français (guides pour les PME du Québec)
+
+${postList('fr')}
+
 ## AI products built and run in production
 
-${productList()}
+${productList('en')}
 
 ## Optional
 
-- [Full text for LLMs](${absolute('/llms-full.txt')}): every service page, FAQ and article in one Markdown file
+- [Full bilingual text for LLMs](${absolute('/llms-full.txt')}): every service page, FAQ and article in English and French in one Markdown file
 - [Open source on GitHub](https://github.com/xjodoin)
-${ossList()}
+${ossList('en')}
 - [Privacy policy](${absolute(privacyPath.en)}) / [Politique de confidentialité](${absolute(privacyPath.fr)})
 - [Sitemap](${absolute('/sitemap.xml')})
 `;
@@ -88,29 +150,37 @@ ${ossList()}
 
 export async function buildLlmsFullTxt() {
   const posts = await sortedPosts();
-  const out: string[] = [header()];
+  const out: string[] = [header('en'), '---\n', header('fr')];
 
-  out.push('## Frequently asked questions\n');
+  out.push('## Frequently asked questions (English)\n');
   for (const { q, a } of home.en.faq.items) out.push(`### ${q}\n\n${a}\n`);
 
+  out.push('## Foire aux questions (Français)\n');
+  for (const { q, a } of home.fr.faq.items) out.push(`### ${q}\n\n${a}\n`);
+
   for (const s of services) {
-    out.push(`## Service: ${s.name.en} (${s.name.fr})\n\nURL: ${absolute(servicePath(s, 'en'))}\nFrench: ${absolute(servicePath(s, 'fr'))}\n`);
-    out.push(`${s.intro.en}\n`);
-    out.push(`### ${s.problemTitle.en}\n\n${s.problems.en.map((x) => `- ${x}`).join('\n')}\n`);
-    out.push(`### ${s.useCasesTitle.en}\n\n${s.useCases.en.map((u) => `- **${u.title}:** ${u.body}`).join('\n')}\n`);
-    out.push(`### ${s.deliverablesTitle.en}\n\n${s.deliverables.en.map((x) => `- ${x}`).join('\n')}\n`);
-    out.push(
-      `### ${s.proofTitle.en}\n\n${s.proof.en.map((p) => `- **${p.title}:** ${p.body}${p.href ? ` (${p.href})` : ''}`).join('\n')}\n`
-    );
-    out.push(`### FAQ\n\n${s.faq.en.map((f) => `**${f.q}** ${f.a}`).join('\n\n')}\n`);
+    for (const loc of ['en', 'fr'] as const) {
+      out.push(
+        `## Service (${loc.toUpperCase()}): ${s.name[loc]}\n\nURL: ${absolute(servicePath(s, loc))}\n`
+      );
+      out.push(`${s.facts[loc].map((f) => `- **${f.label}:** ${f.value}`).join('\n')}\n`);
+      out.push(`${s.intro[loc]}\n`);
+      out.push(`### ${s.problemTitle[loc]}\n\n${s.problems[loc].map((x) => `- ${x}`).join('\n')}\n`);
+      out.push(`### ${s.useCasesTitle[loc]}\n\n${s.useCases[loc].map((u) => `- **${u.title}:** ${u.body}`).join('\n')}\n`);
+      out.push(`### ${s.deliverablesTitle[loc]}\n\n${s.deliverables[loc].map((x) => `- ${x}`).join('\n')}\n`);
+      out.push(
+        `### ${s.proofTitle[loc]}\n\n${s.proof[loc].map((p) => `- **${p.title}:** ${p.body}${p.href ? ` (${p.href})` : ''}`).join('\n')}\n`
+      );
+      out.push(`### FAQ (${loc.toUpperCase()})\n\n${s.faq[loc].map((f) => `**${f.q}** ${f.a}`).join('\n\n')}\n`);
+    }
   }
 
-  out.push(`## AI products built and run in production\n\n${productList()}\n`);
+  out.push(`## AI products built and run in production\n\n${productList('en')}\n`);
 
   for (const p of posts) {
     const date = p.data.publishDate.toISOString().slice(0, 10);
     out.push(
-      `## Article: ${p.data.title}\n\nURL: ${absolute(blogPath(p.data.lang, p.slug))}\nLanguage: ${p.data.lang === 'fr' ? 'French' : 'English'}\nPublished: ${date}\n\n${p.body.trim().replace(/^(#{2,5}) /gm, '#$1 ')}\n`
+      `## Article: ${p.data.title}\n\nURL: ${absolute(blogPostPath(p.data.lang, p.slug))}\nLanguage: ${p.data.lang === 'fr' ? 'French' : 'English'}\nPublished: ${date}\n\n${p.body.trim().replace(/^(#{2,5}) /gm, '#$1 ')}\n`
     );
   }
 

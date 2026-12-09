@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HomePage from '../components/HomePage.astro';
 import { absolute } from '../i18n/config';
 import { home } from '../i18n/content';
-import { faqPage, webPage } from '../i18n/schema';
+import { faqPage, productSchemas, webPage } from '../i18n/schema';
 
 const locale = 'en';
 const c = home[locale];
@@ -15,7 +15,11 @@ const path = '/';
   locale={locale}
   path={path}
   alternates={{ en: '/', fr: '/fr/' }}
-  schema={[...webPage({ path, title: c.seo.title, description: c.seo.description, locale }), faqPage(c.faq.items, absolute(path))]}
+  schema={[
+    ...webPage({ path, title: c.seo.title, description: c.seo.description, locale }),
+    faqPage(c.faq.items, absolute(path)),
+    ...productSchemas(locale)
+  ]}
 >
   <HomePage locale={locale} />
 </BaseLayout>

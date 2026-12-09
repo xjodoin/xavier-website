@@ -6,8 +6,9 @@ interface Props {
 }
 const { locale } = Astro.props;
 const fr = locale === 'fr';
-const updated = new Intl.DateTimeFormat(fr ? 'fr-CA' : 'en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(
-  new Date('2026-11-06T12:00:00Z')
+const hasCfBeacon = Boolean((import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? '').trim());
+const updated = new Intl.DateTimeFormat(fr ? 'fr-CA' : 'en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(
+  new Date('2026-12-09T12:00:00Z')
 );
 const mail = `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
 
@@ -24,6 +25,11 @@ const sections = fr
         list: [
           "<strong>Quand vous m'écrivez :</strong> votre nom, votre adresse courriel et le contenu de votre message, uniquement pour vous répondre et discuter de votre projet. Ils ne sont jamais vendus ni partagés à des fins de marketing.",
           "<strong>Mesure d'audience, seulement avec votre consentement :</strong> si vous acceptez, Google Analytics 4 utilise des témoins (<code>_ga</code>, <code>_ga_*</code>) pour mesurer les pages consultées, la page de provenance, la région approximative ainsi que le type d'appareil et de navigateur. Le but est de savoir quel contenu est utile. Si vous refusez, Google Analytics n'est pas chargé et aucune donnée n'est envoyée à Google.",
+          ...(hasCfBeacon
+            ? [
+                "<strong>Mesure agrégée sans témoins :</strong> le site utilise également Cloudflare Web Analytics sans témoins ni empreinte numérique, uniquement pour compter les pages vues globales sans identifier les visiteurs."
+              ]
+            : []),
           "<strong>Préférences enregistrées dans votre navigateur :</strong> votre choix de thème (clair ou sombre) et votre choix de consentement sont conservés dans le stockage local de votre navigateur et ne sont envoyés nulle part.",
           "<strong>Hébergement :</strong> le site est hébergé par GitHub Pages, qui peut journaliser les adresses IP des visiteurs à des fins de sécurité, selon la déclaration de confidentialité de GitHub."
         ]
@@ -63,6 +69,11 @@ const sections = fr
         list: [
           '<strong>When you email me:</strong> your name, email address and the content of your message, used only to reply and discuss your project. It is never sold or shared for marketing.',
           '<strong>Audience measurement, only with your consent:</strong> if you accept, Google Analytics 4 uses cookies (<code>_ga</code>, <code>_ga_*</code>) to measure pages viewed, the referring page, approximate region, and device and browser type, to learn which content is useful. If you refuse, Google Analytics is not loaded and no data is sent to Google.',
+          ...(hasCfBeacon
+            ? [
+                '<strong>Cookieless aggregate measurement:</strong> this site also uses Cloudflare Web Analytics without cookies or fingerprinting, solely to count aggregate page views without identifying visitors.'
+              ]
+            : []),
           '<strong>Preferences stored in your browser:</strong> your theme choice (light or dark) and your consent choice are kept in your browser’s local storage and are not sent anywhere.',
           '<strong>Hosting:</strong> the site is hosted on GitHub Pages, which may log visitors’ IP addresses for security purposes, as described in GitHub’s privacy statement.'
         ]

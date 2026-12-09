@@ -2,7 +2,9 @@
 title: "Étude de cas : un modèle d'IA sur mesure qui roule sur le téléphone"
 description: "Comment j'ai conçu les modèles d'identification de plantes d'AI Plant Doctor : distillation, rejet des photos hors sujet, confiance calibrée, exportation sur appareil et relève par Gemini."
 publishDate: "2026-11-04"
+updatedDate: "2026-12-09"
 lang: fr
+translationKey: "custom-on-device-ai-model"
 tags:
   - ai
   - case-study

@@ -1,12 +1,11 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { absolute, htmlLang, privacyPath, type Locale } from '../i18n/config';
+import { SITE_LASTMOD, absolute, blogPostPath, htmlLang, privacyPath, type Locale } from '../i18n/config';
 import { services, servicePath } from '../i18n/content';
 
 type Entry = { loc: string; alternates?: Partial<Record<Locale, string>>; lastmod?: Date; priority: number };
 
 export const GET: APIRoute = async () => {
-  const build = new Date();
   const pairs: Partial<Record<Locale, string>>[] = [
     { en: '/', fr: '/fr/' },
     ...services.map((s) => ({ en: servicePath(s, 'en'), fr: servicePath(s, 'fr') })),
@@ -17,14 +16,36 @@ export const GET: APIRoute = async () => {
   const entries: Entry[] = [];
   for (const alt of pairs) {
     for (const path of Object.values(alt)) {
-      entries.push({ loc: path!, alternates: alt, lastmod: build, priority: path === '/' || path === '/fr/' ? 1 : Object.values(privacyPath).includes(path!) ? 0.2 : path === '/blog/' || path === '/fr/blogue/' ? 0.6 : 0.9 });
+      entries.push({
+        loc: path!,
+        alternates: alt,
+        lastmod: SITE_LASTMOD,
+        priority: path === '/' || path === '/fr/' ? 1 : Object.values(privacyPath).includes(path!) ? 0.2 : path === '/blog/' || path === '/fr/blogue/' ? 0.6 : 0.9
+      });
     }
   }
 
-  const posts = await getCollection('blog');
+  const posts = (await getCollection('blog', (p) => !p.data.noindex)).sort(
+    (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime()
+  );
+
+  const byKey = new Map<string, Partial<Record<Locale, string>>>();
   for (const p of posts) {
-    const base = p.data.lang === 'fr' ? '/fr/blogue/' : '/blog/';
-    entries.push({ loc: `${base}${p.slug}/`, lastmod: p.data.publishDate, priority: p.data.lang === 'fr' ? 0.7 : 0.4 });
+    if (!p.data.translationKey) continue;
+    const alt = byKey.get(p.data.translationKey) ?? {};
+    alt[p.data.lang] = blogPostPath(p.data.lang, p.slug);
+    byKey.set(p.data.translationKey, alt);
+  }
+
+  for (const p of posts) {
+    const loc = blogPostPath(p.data.lang, p.slug);
+    const alt = p.data.translationKey ? byKey.get(p.data.translationKey) : undefined;
+    entries.push({
+      loc,
+      alternates: alt && alt.en && alt.fr ? alt : undefined,
+      lastmod: p.data.updatedDate ?? p.data.publishDate,
+      priority: 0.7
+    });
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

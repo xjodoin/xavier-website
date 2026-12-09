@@ -36,8 +36,12 @@ jobs:
           PUBLIC_SITE: https://xavierjodoin.com
           PUBLIC_BASE: /
           # GA4 measurement ID (G-XXXXXXXXXX) for the "xavierjodoin-site" property.
-          # Set it under Settings → Secrets and variables → Actions → Variables.
+          # Set these optional variables under Settings → Secrets and variables → Actions → Variables.
           PUBLIC_GOOGLE_ANALYTICS_ID: ${{ vars.PUBLIC_GOOGLE_ANALYTICS_ID }}
+          # Optional direct booking URL (e.g. Cal.com or Google Calendar Appointment Schedule)
+          PUBLIC_BOOKING_URL: ${{ vars.PUBLIC_BOOKING_URL }}
+          # Optional Cloudflare Web Analytics token for cookieless aggregate stats
+          PUBLIC_CF_BEACON_TOKEN: ${{ vars.PUBLIC_CF_BEACON_TOKEN }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

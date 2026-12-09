@@ -2,8 +2,8 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ServicePage from '../../../components/ServicePage.astro';
 import { absolute, homePath } from '../../../i18n/config';
-import { services, servicePath, type Service } from '../../../i18n/content';
-import { faqPage, webPage } from '../../../i18n/schema';
+import { home, services, servicePath, type Service } from '../../../i18n/content';
+import { areaServed, availableLanguages, faqPage, webPage } from '../../../i18n/schema';
 
 const locale = 'fr';
 
@@ -16,6 +16,7 @@ const s = service;
 const path = servicePath(s, locale);
 const seo = s.seo[locale];
 const url = absolute(path);
+const allFaqs = [...s.faq[locale], ...home[locale].faq.items.slice(1, 3)];
 const schema = [
   ...webPage({
     path,
@@ -23,7 +24,7 @@ const schema = [
     description: seo.description,
     locale,
     crumbs: [
-      { name: locale === 'fr' ? 'Accueil' : 'Home', path: homePath[locale] },
+      { name: 'Accueil', path: homePath[locale] },
       { name: 'Services', path: `${homePath[locale]}#services` },
       { name: s.name[locale], path }
     ]
@@ -36,16 +37,10 @@ const schema = [
     description: seo.description,
     url,
     provider: { '@id': 'https://xavierjodoin.com/#business' },
-    areaServed: [
-      { '@type': 'City', name: 'Montréal' },
-      { '@type': 'City', name: 'Laval' },
-      { '@type': 'City', name: 'Longueuil' },
-      { '@type': 'City', name: 'Québec City' },
-      { '@type': 'AdministrativeArea', name: 'Québec' }
-    ],
-    availableLanguage: ['English', 'French']
+    areaServed: areaServed(locale),
+    availableLanguage: availableLanguages
   },
-  faqPage(s.faq[locale], url)
+  faqPage(allFaqs, url)
 ];
 ---
 <BaseLayout

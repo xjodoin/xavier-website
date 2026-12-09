@@ -2,6 +2,7 @@
 title: "Observing plant health with machine learning"
 description: "Notes on building computer vision workflows that triage plant stress before it spreads."
 publishDate: "2025-08-15"
+noindex: true
 tags:
   - technology
 ---

@@ -2,7 +2,9 @@
 title: "Agents IA pour PME au Québec : par où commencer?"
 description: "Un guide concret pour choisir un premier processus à confier à un agent IA, le tester sur vos vraies données et le déployer sans risque, avec une approbation humaine."
 publishDate: "2026-11-06"
+updatedDate: "2026-12-09"
 lang: fr
+translationKey: "ai-agents-smb-start"
 tags:
   - ai
   - business

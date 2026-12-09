@@ -1,8 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import Faq from './Faq.astro';
-import { CONTACT_EMAIL, homePath, mailto, type Locale } from '../i18n/config';
-import { home, services, servicePath, type Service } from '../i18n/content';
+import { CONTACT_EMAIL, bookingHref, gmailCompose, hasBookingUrl, homePath, mailto, type Locale } from '../i18n/config';
+import { home, services, servicePath, ui, type Service } from '../i18n/content';
 
 interface Props {
   service: Service;
@@ -10,8 +10,11 @@ interface Props {
 }
 const { service: s, locale } = Astro.props;
 const c = home[locale];
+const t = ui[locale];
 const fr = locale === 'fr';
 const others = services.filter((o) => o.id !== s.id);
+const ctaHref = bookingHref(locale);
+const ctaExternal = hasBookingUrl ? { target: '_blank', rel: 'noopener' } : {};
 const L = {
   home: fr ? 'Accueil' : 'Home',
   services: 'Services',
@@ -44,7 +47,7 @@ const L = {
       <div class="svc-hero__side">
         <p class="lead">{s.intro[locale]}</p>
         <div class="svc-hero__actions">
-          <a class="btn btn-accent" href={mailto(locale)}>
+          <a class="btn btn-accent" href={ctaHref} data-track="book_call" {...ctaExternal}>
             {c.hero.primary}
             <Icon name="arrow" size={18} />
           </a>
@@ -52,6 +55,14 @@ const L = {
         </div>
       </div>
     </div>
+    <dl class="svc-facts">
+      {s.facts[locale].map((f) => (
+        <div class="svc-facts__item">
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
   </div>
 </section>
 
@@ -158,8 +169,22 @@ const L = {
     <h2>{L.ctaTitle}</h2>
     <p>{L.ctaBody}</p>
     <div class="svc-cta__actions">
-      <a class="btn btn-accent" href={mailto(locale)}>{c.contact.primary} <Icon name="arrow" size={18} /></a>
-      <span>{L.email} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></span>
+      <a class="btn btn-accent" href={ctaHref} data-track="book_call" {...ctaExternal}>{c.contact.primary} <Icon name="arrow" size={18} /></a>
+      <span class="svc-cta__email">
+        {L.email} <a href={mailto(locale)} data-track="email_click">{CONTACT_EMAIL}</a>
+        <span class="svc-cta__sep" aria-hidden="true">·</span>
+        <button
+          type="button"
+          class="svc-cta__util"
+          data-copy-email={CONTACT_EMAIL}
+          data-copied-label={t.copiedEmail}
+          data-track="copy_email"
+        >
+          <span data-copy-label>{t.copyEmail}</span>
+        </button>
+        <span class="svc-cta__sep" aria-hidden="true">·</span>
+        <a href={gmailCompose(locale)} target="_blank" rel="noopener" data-track="email_click">{t.openGmail}</a>
+      </span>
     </div>
   </div>
 </section>
@@ -231,6 +256,40 @@ const L = {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
+  }
+
+  .svc-facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5) var(--space-6);
+    margin: clamp(var(--space-10), 5vw, var(--space-16)) 0 0;
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--line);
+  }
+
+  @media (min-width: 800px) {
+    .svc-facts {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .svc-facts__item {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-1);
+  }
+
+  .svc-facts dd {
+    margin: 0;
+    font-size: var(--step-1);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .svc-facts dt {
+    color: var(--muted);
+    font-size: 0.88rem;
   }
 
   .svc-split {
@@ -454,5 +513,29 @@ const L = {
   .svc-cta__actions a:not(.btn) {
     color: var(--bg);
     font-weight: 600;
+  }
+
+  .svc-cta__email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .svc-cta__sep {
+    opacity: 0.5;
+  }
+
+  .svc-cta__util {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--bg);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    cursor: pointer;
   }
 </style>

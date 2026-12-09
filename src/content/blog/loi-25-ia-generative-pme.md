@@ -2,7 +2,9 @@
 title: "Loi 25 et IA générative : ce que les PME du Québec doivent savoir"
 description: "ChatGPT, Copilot, agents IA : les obligations de la Loi 25 à connaître avant d'utiliser l'IA avec des renseignements personnels, et une liste de vérification simple pour les PME."
 publishDate: "2026-11-05"
+updatedDate: "2026-12-09"
 lang: fr
+translationKey: "law-25-generative-ai"
 tags:
   - ai
   - privacy

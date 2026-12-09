@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { CONTACT_EMAIL, homePath, privacyPath, type Locale } from '../i18n/config';
+import { CONTACT_EMAIL, homePath, privacyPath, rssPath, type Locale } from '../i18n/config';
 import { services, servicePath, ui } from '../i18n/content';
 
 interface Props {
@@ -39,7 +39,7 @@ const year = new Date().getFullYear();
         <li><a href="https://www.linkedin.com/in/xjodoin" rel="me noopener" target="_blank">LinkedIn</a></li>
         <li><a href="https://github.com/xjodoin" rel="me noopener" target="_blank">GitHub</a></li>
         <li><a href="https://huggingface.co/xjodoin" rel="me noopener" target="_blank">Hugging Face</a></li>
-        <li><a href="/rss.xml">RSS</a></li>
+        <li><a href={rssPath[locale]}>RSS</a></li>
       </ul>
     </nav>
   </div>

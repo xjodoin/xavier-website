@@ -1,8 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import { type CollectionEntry } from 'astro:content';
-import { mailto, type Locale } from '../i18n/config';
-import { services, servicePath } from '../i18n/content';
+import { CONTACT_EMAIL, bookingHref, hasBookingUrl, mailto, type Locale } from '../i18n/config';
+import { services, servicePath, ui } from '../i18n/content';
 
 interface Props {
   locale: Locale;
@@ -10,6 +10,9 @@ interface Props {
 }
 const { locale, post } = Astro.props;
 const fr = locale === 'fr';
+const t = ui[locale];
+const ctaHref = bookingHref(locale);
+const ctaExternal = hasBookingUrl ? { target: '_blank', rel: 'noopener' } : {};
 const { Content, headings } = await post.render();
 const fmt = new Intl.DateTimeFormat(fr ? 'fr-CA' : 'en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const words = post.body.split(/\s+/).length;
@@ -54,7 +57,17 @@ const toc = headings.filter((h) => h.depth === 2);
           : 'I help teams in Montréal and across Québec build AI agents and custom models.'}
       </p>
       <div class="post__cta-actions">
-        <a class="btn btn-accent" href={mailto(locale)}>{fr ? 'Réserver un appel gratuit de 30 minutes' : 'Book a free 30-minute call'} <Icon name="arrow" size={18} /></a>
+        <a class="btn btn-accent" href={ctaHref} data-track="book_call" {...ctaExternal}>{fr ? 'Réserver un appel gratuit de 30 minutes' : 'Book a free 30-minute call'} <Icon name="arrow" size={18} /></a>
+        <a class="btn btn-ghost" href={mailto(locale)} data-track="email_click">{CONTACT_EMAIL}</a>
+        <button
+          type="button"
+          class="btn btn-ghost"
+          data-copy-email={CONTACT_EMAIL}
+          data-copied-label={t.copiedEmail}
+          data-track="copy_email"
+        >
+          <span data-copy-label>{t.copyEmail}</span>
+        </button>
       </div>
       <ul class="post__services">
         {services.map((s) => (
@@ -202,6 +215,12 @@ const toc = headings.filter((h) => h.depth === 2);
     display: grid;
     gap: var(--space-5);
     margin-top: var(--space-16);
+  }
+
+  .post__cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
   }
 
   .post__services {

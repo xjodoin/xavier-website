@@ -4,7 +4,7 @@ import BlogIndex from '../../../components/BlogIndex.astro';
 import { getCollection } from 'astro:content';
 import { webPage } from '../../../i18n/schema';
 
-const posts = (await getCollection('blog', (p) => p.data.lang === 'fr')).sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+const posts = (await getCollection('blog', (p) => p.data.lang === 'fr' && !p.data.noindex)).sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
 const title = 'Blogue IA pour PME : agents, automatisation et Loi 25 | Xavier Jodoin';
 const description = "Guides concrets en français sur l'intelligence artificielle pour les PME du Québec : agents IA, automatisation des processus, modèles sur mesure et Loi 25.";
 const path = '/fr/blogue/';

@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
-import { homePath, mailto, type Alternates, type Locale } from '../i18n/config';
+import { bookingHref, hasBookingUrl, homePath, type Alternates, type Locale } from '../i18n/config';
 import { ui } from '../i18n/content';
 
 interface Props {
@@ -12,6 +12,8 @@ const { locale, alternates } = Astro.props;
 const t = ui[locale];
 const other: Locale = locale === 'en' ? 'fr' : 'en';
 const otherHref = alternates[other] ?? homePath[other];
+const ctaHref = bookingHref(locale);
+const ctaExternal = hasBookingUrl ? { target: '_blank', rel: 'noopener' } : {};
 ---
 <header class="site-header">
   <div class="container site-header__inner">
@@ -26,7 +28,7 @@ const otherHref = alternates[other] ?? homePath[other];
           <li><a href={item.href} class="site-nav__link">{item.label}</a></li>
         ))}
       </ul>
-      <a class="btn btn-primary site-nav__cta-mobile" href={mailto(locale)}>{t.navCta}</a>
+      <a class="btn btn-primary site-nav__cta-mobile" href={ctaHref} data-track="book_call" {...ctaExternal}>{t.navCta}</a>
     </nav>
 
     <div class="site-header__tools">
@@ -37,6 +39,7 @@ const otherHref = alternates[other] ?? homePath[other];
         lang={other}
         title={t.switchLangLabel}
         aria-label={t.switchLangLabel}
+        data-track="lang_switch"
       >
         {other.toUpperCase()}
       </a>
@@ -45,7 +48,7 @@ const otherHref = alternates[other] ?? homePath[other];
         <span class="icon-moon"><Icon name="moon" size={18} /></span>
         <span class="icon-sun"><Icon name="sun" size={18} /></span>
       </button>
-      <a class="btn btn-primary site-header__cta" href={mailto(locale)}>{t.navCta}</a>
+      <a class="btn btn-primary site-header__cta" href={ctaHref} data-track="book_call" {...ctaExternal}>{t.navCta}</a>
       <button class="tool-btn site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
         <span class="sr-only">{t.menu}</span>
         <Icon name="menu" size={20} />

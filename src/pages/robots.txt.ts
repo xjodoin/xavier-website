@@ -1,7 +1,30 @@
 import type { APIRoute } from 'astro';
 import { absolute } from '../i18n/config';
 
-export const GET: APIRoute = () =>
-  new Response(`User-agent: *\nAllow: /\n\nSitemap: ${absolute('/sitemap.xml')}\n`, {
+const aiSearchBots = [
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'Claude-SearchBot',
+  'ClaudeBot',
+  'PerplexityBot',
+  'Google-Extended'
+];
+
+export const GET: APIRoute = () => {
+  const body = [
+    `# LLMs (EN): ${absolute('/llms.txt')}`,
+    `# LLMs (FR): ${absolute('/fr/llms.txt')}`,
+    `# Full text: ${absolute('/llms-full.txt')}`,
+    '',
+    'User-agent: *',
+    'Allow: /',
+    '',
+    ...aiSearchBots.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', '']),
+    `Sitemap: ${absolute('/sitemap.xml')}`,
+    ''
+  ].join('\n');
+
+  return new Response(body, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' }
   });
+};

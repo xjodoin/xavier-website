@@ -6,8 +6,19 @@ import '../styles/globals.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
-import { SITE_URL, absolute, htmlLang, ogLocale, type Alternates, type Locale, CONTACT_EMAIL } from '../i18n/config';
+import {
+  SITE_URL,
+  absolute,
+  htmlLang,
+  llmsPath,
+  ogLocale,
+  rssPath,
+  type Alternates,
+  type Locale,
+  CONTACT_EMAIL
+} from '../i18n/config';
 import { services, servicePath, ui } from '../i18n/content';
+import { areaServed, availableLanguages } from '../i18n/schema';
 
 interface Props {
   title: string;
@@ -42,12 +53,11 @@ const locales = (current: Locale) =>
   (['en', 'fr'] as Locale[]).filter((l) => l !== current).map((l) => ogLocale[l]);
 const canonical = absolute(path);
 const analyticsId = import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID;
+const cfBeaconToken = (import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? '').trim();
 const t = ui[locale];
 
 const personId = `${SITE_URL}/#person`;
 const businessId = `${SITE_URL}/#business`;
-
-const city = (name: string, wiki: string) => ({ '@type': 'City', name, sameAs: wiki });
 
 const graph = [
   {
@@ -101,15 +111,8 @@ const graph = [
     founder: { '@id': personId },
     address: { '@type': 'PostalAddress', addressLocality: 'Montréal', addressRegion: 'QC', addressCountry: 'CA' },
     geo: { '@type': 'GeoCoordinates', latitude: 45.5019, longitude: -73.5674 },
-    areaServed: [
-      city('Montréal', 'https://en.wikipedia.org/wiki/Montreal'),
-      city('Laval', 'https://en.wikipedia.org/wiki/Laval,_Quebec'),
-      city('Longueuil', 'https://en.wikipedia.org/wiki/Longueuil'),
-      city('Québec City', 'https://en.wikipedia.org/wiki/Quebec_City'),
-      { '@type': 'AdministrativeArea', name: 'Québec', sameAs: 'https://en.wikipedia.org/wiki/Quebec' },
-      { '@type': 'Country', name: 'Canada' }
-    ],
-    availableLanguage: ['English', 'French'],
+    areaServed: areaServed(locale),
+    availableLanguage: availableLanguages,
     knowsAbout: ['AI agents', 'AI integration', 'Workflow automation', 'Machine learning', 'Computer vision', 'Generative AI'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -130,16 +133,22 @@ const graph = [
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 
 const themeScript = `(()=>{try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}})();`;
-// Analytics only loads after explicit consent (Québec Law 25). Google Consent Mode v2
-// defaults are set to "denied" first; nothing is sent to Google until the visitor accepts.
+// Analytics only loads after explicit consent (Québec Law 25) and never on localhost.
+// Google Consent Mode v2 defaults are set to "denied" first; nothing is sent to Google until the visitor accepts.
 const analyticsSnippet = analyticsId
-  ? `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+  ? `(()=>{var h=location.hostname;if(/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(h)||h.endsWith('.local'))return;
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;
 gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
 window.__loadAnalytics=function(){if(window.__gaLoaded)return;window.__gaLoaded=true;
 gtag('consent','update',{analytics_storage:'granted'});
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${analyticsId}';document.head.appendChild(s);
 gtag('js',new Date());gtag('config','${analyticsId}',{anonymize_ip:true});};
-try{if(localStorage.getItem('consent')==='granted')window.__loadAnalytics();}catch(e){}`
+try{if(localStorage.getItem('consent')==='granted')window.__loadAnalytics();}catch(e){}})();`
+  : '';
+const cfSnippet = cfBeaconToken
+  ? `(()=>{var h=location.hostname;if(/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(h)||h.endsWith('.local'))return;
+var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';
+s.setAttribute('data-cf-beacon',JSON.stringify({token:'${cfBeaconToken}'}));document.head.appendChild(s);})();`
   : '';
 ---
 <!doctype html>
@@ -166,8 +175,8 @@ try{if(localStorage.getItem('consent')==='granted')window.__loadAnalytics();}cat
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="alternate" type="application/rss+xml" title="Xavier Jodoin — Writing" href="/rss.xml" />
-    <link rel="alternate" type="text/markdown" title="LLM-friendly summary" href="/llms.txt" />
+    <link rel="alternate" type="application/rss+xml" title={locale === 'fr' ? 'Xavier Jodoin — Blogue' : 'Xavier Jodoin — Writing'} href={rssPath[locale]} />
+    <link rel="alternate" type="text/markdown" title="LLM-friendly summary" href={llmsPath[locale]} />
     <link rel="sitemap" href="/sitemap.xml" />
 
     <meta property="og:type" content={type} />
@@ -195,6 +204,7 @@ try{if(localStorage.getItem('consent')==='granted')window.__loadAnalytics();}cat
     <script type="application/ld+json" set:html={jsonLd}></script>
 
     {analyticsId && <script is:inline set:html={analyticsSnippet}></script>}
+    {cfBeaconToken && <script is:inline set:html={cfSnippet}></script>}
   </head>
   <body>
     <a class="skip-link" href="#main">{t.skip}</a>
@@ -225,4 +235,35 @@ try{if(localStorage.getItem('consent')==='granted')window.__loadAnalytics();}cat
     })
   );
   sync();
+
+  // Copy-email buttons (desktop convenience fallback alongside mailto:)
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+    const labelEl = btn.querySelector<HTMLElement>('[data-copy-label]') ?? btn;
+    const initial = labelEl.textContent ?? '';
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.copyEmail;
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+        labelEl.textContent = btn.dataset.copiedLabel ?? 'Copied!';
+        setTimeout(() => {
+          labelEl.textContent = initial;
+        }, 2000);
+      } catch {}
+    });
+  });
+
+  // Consent-gated CTA click tracking (only fires when GA4 consent was granted)
+  document.addEventListener('click', (event) => {
+    const target = (event.target as Element | null)?.closest<HTMLElement>('[data-track]');
+    if (!target) return;
+    const w = window as unknown as { __gaLoaded?: boolean; gtag?: (...args: unknown[]) => void };
+    if (!w.__gaLoaded || typeof w.gtag !== 'function') return;
+    w.gtag('event', target.dataset.track, {
+      link_text: target.textContent?.trim().slice(0, 80) ?? '',
+      link_url: (target as HTMLAnchorElement).href ?? '',
+      page_path: location.pathname,
+      page_locale: document.documentElement.lang
+    });
+  });
 </script>

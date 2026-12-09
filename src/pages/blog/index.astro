@@ -4,7 +4,7 @@ import BlogIndex from '../../components/BlogIndex.astro';
 import { getCollection } from 'astro:content';
 import { webPage } from '../../i18n/schema';
 
-const posts = (await getCollection('blog', (p) => p.data.lang === 'en')).sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+const posts = (await getCollection('blog', (p) => p.data.lang === 'en' && !p.data.noindex)).sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
 const title = 'Writing on AI agents and custom models | Xavier Jodoin';
 const description = 'Notes from a Montréal AI consultant on building AI agents, training custom models and shipping AI products.';
 const path = '/blog/';

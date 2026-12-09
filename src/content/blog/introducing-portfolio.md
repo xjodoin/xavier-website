@@ -2,6 +2,7 @@
 title: "Why I built a new Astro-powered home"
 description: "Sharing how Astro and content collections keep this site maintainable."
 publishDate: "2025-09-01"
+noindex: true
 tags:
   - technology
 ---

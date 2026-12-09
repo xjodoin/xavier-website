@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
 import AgentFlow from './AgentFlow.astro';
 import Faq from './Faq.astro';
-import { CONTACT_EMAIL, mailto, type Locale } from '../i18n/config';
+import { CONTACT_EMAIL, bookingHref, gmailCompose, hasBookingUrl, mailto, type Locale } from '../i18n/config';
 import { home, openSource, products, serviceById, servicePath, services, ui } from '../i18n/content';
 
 interface Props {
@@ -14,9 +14,11 @@ const c = home[locale];
 const t = ui[locale];
 const models = serviceById('models');
 const blogBase = locale === 'fr' ? '/fr/blogue/' : '/blog/';
-const posts = (await getCollection('blog', (p) => p.data.lang === locale))
+const posts = (await getCollection('blog', (p) => p.data.lang === locale && !p.data.noindex))
   .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
   .slice(0, 3);
+const ctaHref = bookingHref(locale);
+const ctaExternal = hasBookingUrl ? { target: '_blank', rel: 'noopener' } : {};
 const dateFmt = new Intl.DateTimeFormat(locale === 'fr' ? 'fr-CA' : 'en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const featured = products.find((p) => p.featured)!;
 const others = products.filter((p) => !p.featured);
@@ -35,7 +37,7 @@ const others = products.filter((p) => !p.featured);
       </h1>
       <p class="lead hero__lead">{c.hero.lead}</p>
       <div class="hero__actions">
-        <a class="btn btn-accent" href={mailto(locale)}>
+        <a class="btn btn-accent" href={ctaHref} data-track="book_call" {...ctaExternal}>
           {c.hero.primary}
           <Icon name="arrow" size={18} />
         </a>
@@ -99,7 +101,7 @@ const others = products.filter((p) => !p.featured);
           <ul class="service__bullets">
             {s.bullets[locale].map((b) => <li>{b}</li>)}
           </ul>
-          <a class="service__link" href={servicePath(s, locale)}>
+          <a class="service__link" href={servicePath(s, locale)} data-track="service_click">
             {t.readMore}<span class="sr-only">: {s.name[locale]}</span>
             <Icon name="arrow" size={18} />
           </a>
@@ -327,12 +329,24 @@ const others = products.filter((p) => !p.featured);
     <h2 id="contact-title" class="contact__title">{c.contact.title}</h2>
     <p class="contact__lead">{c.contact.lead}</p>
     <div class="contact__actions">
-      <a class="btn contact__btn" href={mailto(locale)}>
+      <a class="btn contact__btn" href={ctaHref} data-track="book_call" {...ctaExternal}>
         {c.contact.primary}
         <Icon name="arrow" size={18} />
       </a>
       <p class="contact__email">
-        {c.contact.email} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        {c.contact.email} <a href={mailto(locale)} data-track="email_click">{CONTACT_EMAIL}</a>
+        <span class="contact__sep" aria-hidden="true">·</span>
+        <button
+          type="button"
+          class="contact__util"
+          data-copy-email={CONTACT_EMAIL}
+          data-copied-label={t.copiedEmail}
+          data-track="copy_email"
+        >
+          <span data-copy-label>{t.copyEmail}</span>
+        </button>
+        <span class="contact__sep" aria-hidden="true">·</span>
+        <a href={gmailCompose(locale)} target="_blank" rel="noopener" data-track="email_click">{t.openGmail}</a>
       </p>
     </div>
   </div>
@@ -1140,10 +1154,35 @@ const others = products.filter((p) => !p.featured);
 
   .contact__email {
     color: #e9e7df;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
   }
 
   .contact__email a {
     color: #fff;
     font-weight: 600;
+  }
+
+  .contact__sep {
+    opacity: 0.5;
+  }
+
+  .contact__util {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    cursor: pointer;
+  }
+
+  .contact__util:hover {
+    color: #c9d0ff;
   }
 </style>
