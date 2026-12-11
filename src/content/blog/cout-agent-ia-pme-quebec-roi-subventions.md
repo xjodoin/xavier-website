@@ -13,14 +13,14 @@ Avant d'investir dans l'intelligence artificielle, la plupart des dirigeants de 
 
 ## Qu'est-ce qui détermine le coût d'un agent IA pour une PME?
 
-Le budget d'un projet d'agent IA dépend moins de l'IA elle-même que du **nombre de systèmes à brancher** (Microsoft 365, CRM, logiciel comptable, ERP), de la **qualité de vos données** et des exigences de sécurité ou de [conformité à la Loi 25](/fr/blogue/loi-25-ia-generative-pme/). Tout commence par un **appel découverte gratuit de 30 minutes**, suivi d'une soumission à prix fixe adaptée à votre contexte.
+Le budget d'un projet d'agent IA dépend moins de l'IA elle-même que du **nombre de systèmes à brancher** (Microsoft 365, CRM, logiciel comptable, ERP), de la **qualité de vos données** et des exigences de sécurité ou de [conformité à la Loi 25](/fr/blogue/loi-25-ia-generative-pme/). Tout commence par un **appel découverte gratuit de 30 minutes**, suivi d'une proposition transparente (à taux horaire ou à forfait) adaptée à votre contexte.
 
 | Type de mandat | Durée typique | Tarification | Ce que vous obtenez |
 |---|---|---|---|
 | **Appel découverte** | 30 minutes | **Gratuit** | Avis franc sur un processus et sa rentabilité potentielle |
-| **Consultation et feuille de route** | 1 à 2 semaines | **Sur soumission à prix fixe après l'appel découverte** | Cartographie des processus, occasions priorisées, analyse Loi 25, plan pilote |
-| **Premier agent IA pilote** | 3 à 6 semaines | **Sur soumission à prix fixe après l'appel découverte** | Agent branché sur vos vrais outils, approbation humaine, journalisation, formation |
-| **Modèle d'IA sur mesure** | 4 à 8 semaines | **Sur soumission à prix fixe après l'appel découverte** | Jeu d'évaluation, entraînement/ajustement, exportation (serveur, mobile ou WebGPU) |
+| **Consultation et feuille de route** | 1 à 2 semaines | **Sur proposition (taux horaire ou forfait) après l'appel découverte** | Cartographie des processus, occasions priorisées, analyse Loi 25, plan pilote |
+| **Premier agent IA pilote** | 3 à 6 semaines | **Sur proposition (taux horaire ou forfait) après l'appel découverte** | Agent branché sur vos vrais outils, approbation humaine, journalisation, formation |
+| **Modèle d'IA sur mesure** | 4 à 8 semaines | **Sur proposition (taux horaire ou forfait) après l'appel découverte** | Jeu d'évaluation, entraînement/ajustement, exportation (serveur, mobile ou WebGPU) |
 
 Méfiez-vous des deux extrêmes : les grandes présentations théoriques sans code livré en production, et les abonnements génériques qui ne se branchent pas sur vos vraies données ni vos règles d'affaires.
 

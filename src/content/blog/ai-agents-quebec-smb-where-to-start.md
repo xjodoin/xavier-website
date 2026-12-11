@@ -74,7 +74,7 @@ Once the first agent is stable and its time savings are verified, move to workfl
 
 Two cost buckets:
 
-- **Setup and integration**: workflow analysis, prototype, connecting to your tools and testing. That is the main investment, and it depends primarily on the number of systems to connect—quoted at a fixed price after a free 30-minute discovery call. (See our full breakdown of [AI agent costs, ROI and Québec grants](/blog/ai-agent-cost-roi-grants-quebec-smb/).)
+- **Setup and integration**: workflow analysis, prototype, connecting to your tools and testing. That is the main investment, and it depends primarily on the number of systems to connect—scoped in a transparent proposal (hourly or fixed-price) after a free 30-minute discovery call. (See our full breakdown of [AI agent costs, ROI and Québec grants](/blog/ai-agent-cost-roi-grants-quebec-smb/).)
 - **Ongoing usage**: AI models bill per token. For email triage or quote drafting, per-task model cost is usually a few cents—a fraction of the staff time it saves.
 
 The right comparison is never "what does AI cost?" It is "how many hours a month is this manual task costing us today?"

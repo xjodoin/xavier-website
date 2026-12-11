@@ -13,14 +13,14 @@ Before investing in AI, most SMB owners ask three practical questions: **what ac
 
 ## What drives the cost of a custom AI agent?
 
-Project cost has less to do with "AI" itself than with **how many systems need to connect** (Microsoft 365, CRM, accounting, ERP), the **state of your data**, and your security or [Law 25 compliance](/blog/quebec-law-25-generative-ai-smb/) requirements. Every engagement starts with a **free 30-minute discovery call**, followed by a fixed-price quote scoped to your workflow.
+Project cost has less to do with "AI" itself than with **how many systems need to connect** (Microsoft 365, CRM, accounting, ERP), the **state of your data**, and your security or [Law 25 compliance](/blog/quebec-law-25-generative-ai-smb/) requirements. Every engagement starts with a **free 30-minute discovery call**, followed by a transparent proposal (hourly or fixed-price) scoped to your workflow.
 
 | Engagement | Typical timeline | Pricing | What you get |
 |---|---|---|---|
 | **Discovery call** | 30 minutes | **Free** | Honest assessment of one workflow and whether AI fits |
-| **Workflow audit & roadmap** | 1–2 weeks | **Fixed-price quote after discovery** | Process map, ranked ROI opportunities, Law 25 review, pilot plan |
-| **First AI agent pilot** | 3–6 weeks | **Fixed-price quote after discovery** | Agent wired to live tools, human approval, audit logs, team handoff |
-| **Custom AI model** | 4–8 weeks | **Fixed-price quote after discovery** | Evaluation set, training/fine-tuning, server, mobile or WebGPU export |
+| **Workflow audit & roadmap** | 1–2 weeks | **Hourly or fixed-price proposal after discovery** | Process map, ranked ROI opportunities, Law 25 review, pilot plan |
+| **First AI agent pilot** | 3–6 weeks | **Hourly or fixed-price proposal after discovery** | Agent wired to live tools, human approval, audit logs, team handoff |
+| **Custom AI model** | 4–8 weeks | **Hourly or fixed-price proposal after discovery** | Evaluation set, training/fine-tuning, server, mobile or WebGPU export |
 
 Watch out for both extremes: theoretical strategy slide decks with no working software shipped, and generic subscriptions that never connect to your pricing rules, CRM or internal documents.
 

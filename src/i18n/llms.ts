@@ -24,9 +24,9 @@ async function sortedPosts() {
 function header(locale: Locale) {
   if (locale === 'fr') {
     const fr = home.fr;
-    return `# Xavier Jodoin — Consultant en IA à Montréal, Québec
+    return `# Xavier Jodoin — Architecte logiciel et consultant en IA à Montréal, Québec
 
-> Consultant indépendant en intelligence artificielle et développeur d'agents IA basé à Montréal. Aide les PME de Montréal, Laval, Longueuil, de la ville de Québec et d'ailleurs au Québec et au Canada à mettre l'IA au travail : agents IA sur mesure branchés sur vos outils existants, consultation en intégration de l'IA et développement de modèles sur mesure. Service bilingue en français et en anglais. Appel découverte gratuit de 30 minutes.
+> Architecte logiciel et consultant indépendant en IA basé à Montréal. Aide les PME de Montréal, Laval, Longueuil, de la ville de Québec et d'ailleurs au Québec et au Canada à mettre l'IA au travail : agents IA sur mesure branchés sur vos outils existants, consultation en intégration de l'IA et développement de modèles sur mesure. Service bilingue en français et en anglais. Appel découverte gratuit de 30 minutes.
 
 ${fr.about.body.join('\n\n')}
 
@@ -36,7 +36,7 @@ Faits clés :
 - Territoire : Montréal, Québec, Canada. Sur place dans le Grand Montréal (incluant Laval et Longueuil); à distance partout au Québec et au Canada.
 - Langues : français et anglais.
 - Contact : ${CONTACT_EMAIL}${BOOKING_URL ? ` · Prise de rendez-vous : ${BOOKING_URL}` : ''} (appel gratuit de 30 minutes pour analyser un processus).
-- Formats et délais typiques : Appel découverte gratuit de 30 minutes, puis soumission à prix fixe selon la portée — audit et feuille de route IA (1 à 2 semaines), premier agent IA pilote (3 à 6 semaines) ou modèle sur mesure (4 à 8 semaines).
+- Formats et délais typiques : Appel découverte gratuit de 30 minutes, puis proposition transparente (à taux horaire ou à forfait selon le mandat) — audit et feuille de route IA (1 à 2 semaines), premier agent IA pilote (3 à 6 semaines) ou modèle sur mesure (4 à 8 semaines).
 - Outils et intégrations : ${supportedIntegrations.join(', ')}.
 - Approche : ${fr.services.principles.join('; ')}.
 - Confidentialité et Loi 25 : chaque mandat commence par l'identification des renseignements personnels et la conformité Loi 25 (EFVP, hébergement au Canada, compte infonuagique du client ou modèles locaux).
@@ -46,9 +46,9 @@ Faits clés :
   }
 
   const en = home.en;
-  return `# Xavier Jodoin — AI consultant in Montréal, Québec
+  return `# Xavier Jodoin — Software architect & AI consultant in Montréal, Québec
 
-> Independent AI consultant and AI agent developer based in Montréal. Helps small and mid-sized businesses in Montréal, Laval, Longueuil, Québec City and across Québec and Canada put AI to work: custom AI agents that plug into existing tools, AI workflow consulting, and custom AI model development. Bilingual service in English and French (services en français). Free 30-minute discovery call.
+> Independent software architect and AI consultant based in Montréal. Helps small and mid-sized businesses in Montréal, Laval, Longueuil, Québec City and across Québec and Canada put AI to work: custom AI agents that plug into existing tools, AI workflow consulting, and custom AI model development. Bilingual service in English and French (services en français). Free 30-minute discovery call.
 
 ${en.about.body.join('\n\n')}
 
@@ -58,7 +58,7 @@ Key facts:
 - Location: Montréal, Québec, Canada. On site in Greater Montréal (including Laval and Longueuil); remote across Québec and Canada.
 - Languages: English and French.
 - Contact: ${CONTACT_EMAIL}${BOOKING_URL ? ` · Booking: ${BOOKING_URL}` : ''} (free 30-minute call to review one workflow).
-- Engagement formats & timelines: Free 30-minute discovery call followed by a fixed-price quote based on scope — AI workflow audit (1–2 weeks), first custom AI agent pilot (3–6 weeks), or custom model development (4–8 weeks).
+- Engagement formats & timelines: Free 30-minute discovery call followed by a transparent proposal (hourly or fixed-price depending on scope) — AI workflow audit (1–2 weeks), first custom AI agent pilot (3–6 weeks), or custom model development (4–8 weeks).
 - Supported tools & integrations: ${supportedIntegrations.join(', ')}.
 - Approach: ${en.services.principles.join('; ')}.
 - Privacy & Law 25: projects follow Québec's Law 25 (Loi 25); Canadian hosting, the client's own cloud account or local models when needed.

@@ -21,7 +21,7 @@ export const ui = {
     theme: 'Toggle dark mode',
     switchLang: 'Français',
     switchLangLabel: 'Voir cette page en français',
-    footerTagline: 'AI consultant and engineer in Montréal, Québec. AI agents, workflow automation and custom models for small and mid-sized businesses.',
+    footerTagline: 'Software architect and AI consultant in Montréal, Québec. AI agents, workflow automation and custom models for small and mid-sized businesses.',
     footerServices: 'Services',
     footerElsewhere: 'Elsewhere',
     footerArea: 'Serving Montréal, Laval, Longueuil, Québec City and clients across Québec and Canada — in English and French.',
@@ -48,7 +48,7 @@ export const ui = {
     theme: 'Activer ou désactiver le mode sombre',
     switchLang: 'English',
     switchLangLabel: 'View this page in English',
-    footerTagline: "Consultant et ingénieur en intelligence artificielle à Montréal, Québec. Agents IA, automatisation des processus et modèles sur mesure pour les PME.",
+    footerTagline: "Architecte logiciel et consultant en IA à Montréal, Québec. Agents IA, automatisation des processus et modèles sur mesure pour les PME.",
     footerServices: 'Services',
     footerElsewhere: 'Ailleurs',
     footerArea: 'Au service de Montréal, Laval, Longueuil, la ville de Québec et des entreprises partout au Québec et au Canada — en français et en anglais.',
@@ -665,7 +665,7 @@ export const home = {
           "Montréal AI consultant helping Québec SMBs put AI to work: custom AI agents, workflow automation and custom models. Bilingual. Free 30-minute call."
     },
     hero: {
-      eyebrow: 'AI consultant · Montréal, Québec',
+      eyebrow: 'Software architect & AI consultant · Montréal, Québec',
       titleA: 'AI that does',
       titleEm: 'real work',
       titleB: 'for small teams.',
@@ -730,7 +730,7 @@ export const home = {
       eyebrow: 'About',
       title: 'Hi, I’m Xavier.',
       body: [
-        'I’m a software architect and AI engineer based in Montréal. I’ve spent years building production systems, from healthcare platforms where privacy and uptime are non-negotiable, to open-source libraries used by other developers.',
+        'I’m a software architect and AI consultant based in Montréal. I’ve spent years building production systems, from healthcare platforms where privacy and uptime are non-negotiable, to open-source libraries used by other developers.',
         'Today I build AI products of my own and help other businesses do the same. I work in English and French, on site in Greater Montréal and remotely across Québec and Canada.'
       ],
       stackTitle: 'Comfortable with',
@@ -744,7 +744,7 @@ export const home = {
         { q: 'Where are you located?', a: 'In Montréal. I meet clients on site across Greater Montréal (including Laval and Longueuil) and work remotely with companies elsewhere in Québec and Canada.' },
         { q: 'Do you offer services in French?', a: 'Yes. Meetings, documentation and the agents themselves can be in French, English or both.' },
         { q: 'How do you handle privacy and Law 25?', a: 'Every project starts by identifying the personal information involved and where it will be processed. Options include Canadian hosting, your own cloud account and local models.' },
-        { q: 'How much does an AI project cost?', a: 'Every project starts with a free 30-minute discovery call to review one workflow. After that, you receive a transparent fixed-price quote based on scope, systems to connect and hosting/Law 25 requirements—whether it is a 1–2 week workflow audit, a 3–6 week agent pilot or a custom model. Ongoing model API usage is typically just pennies per task.' },
+        { q: 'How much does an AI project cost?', a: 'Every project starts with a free 30-minute discovery call to review one workflow. After that, you receive a transparent proposal (hourly or fixed-price depending on scope) based on the systems to connect and hosting/Law 25 requirements—whether it is a 1–2 week workflow audit, a 3–6 week agent pilot or a custom model. Ongoing model API usage is typically just pennies per task.' },
         { q: 'Which tools can you integrate with, and do Québec grants apply?', a: 'Agents connect to Microsoft 365, SharePoint, Google Workspace, HubSpot, Salesforce, QuickBooks, Acomba, PostgreSQL and internal APIs (often via MCP). Scoped engagements can also be documented for Québec and Canadian funding programs such as ESSOR / Investissement Québec, Prompt or Scale AI when your business is eligible.' },
         { q: 'How do we start?', a: 'Book a free 30-minute call. We look at one workflow together and I tell you honestly whether AI is worth it there.' }
       ]
@@ -765,7 +765,7 @@ export const home = {
           "Consultant en intelligence artificielle à Montréal : agents IA, automatisation des processus et modèles sur mesure pour les PME du Québec. Appel gratuit."
     },
     hero: {
-      eyebrow: 'Consultant en IA · Montréal, Québec',
+      eyebrow: 'Architecte logiciel et consultant en IA · Montréal, Québec',
       titleA: "De l'IA qui fait",
       titleEm: 'du vrai travail',
       titleB: 'pour les PME.',
@@ -830,7 +830,7 @@ export const home = {
       eyebrow: 'À propos',
       title: 'Bonjour, je suis Xavier.',
       body: [
-        "Je suis architecte logiciel et ingénieur en IA à Montréal. Depuis des années, je conçois des systèmes en production, des plateformes de santé où la confidentialité et la disponibilité sont essentielles jusqu'aux bibliothèques libres utilisées par d'autres développeurs.",
+        "Je suis architecte logiciel et consultant en IA à Montréal. Depuis des années, je conçois des systèmes en production, des plateformes de santé où la confidentialité et la disponibilité sont essentielles jusqu'aux bibliothèques libres utilisées par d'autres développeurs.",
         "Aujourd'hui, je crée mes propres produits IA et j'aide d'autres entreprises à faire de même. Je travaille en français et en anglais, sur place dans le Grand Montréal et à distance partout au Québec et au Canada."
       ],
       stackTitle: 'Technologies',
@@ -844,7 +844,7 @@ export const home = {
         { q: 'Où êtes-vous situé?', a: "À Montréal. Je rencontre mes clients sur place dans le Grand Montréal (y compris Laval et Longueuil) et je travaille à distance avec les entreprises ailleurs au Québec et au Canada." },
         { q: 'Offrez-vous vos services en français?', a: 'Oui. Les rencontres, la documentation et les agents eux-mêmes peuvent être en français, en anglais ou dans les deux langues.' },
         { q: 'Comment gérez-vous la confidentialité et la Loi 25?', a: "Chaque projet commence par l'identification des renseignements personnels en jeu et de l'endroit où ils seront traités. Les options incluent l'hébergement au Canada, votre propre compte infonuagique et des modèles locaux." },
-        { q: 'Combien coûte un projet d’IA pour une PME?', a: "Tout projet commence par un appel découverte gratuit de 30 minutes pour examiner un processus. Vous recevez ensuite une soumission transparente à prix fixe selon la portée, les systèmes à brancher et les exigences d'hébergement ou de Loi 25—qu'il s'agisse d'un audit de 1 à 2 semaines, d'un premier agent pilote de 3 à 6 semaines ou d'un modèle sur mesure. L'usage courant des modèles coûte généralement quelques sous par tâche." },
+        { q: 'Combien coûte un projet d’IA pour une PME?', a: "Tout projet commence par un appel découverte gratuit de 30 minutes pour examiner un processus. Vous recevez ensuite une proposition transparente (à taux horaire ou à forfait selon le mandat) adaptée à la portée, aux systèmes à brancher et aux exigences d'hébergement ou de Loi 25—qu'il s'agisse d'un audit de 1 à 2 semaines, d'un premier agent pilote de 3 à 6 semaines ou d'un modèle sur mesure. L'usage courant des modèles coûte généralement quelques sous par tâche." },
         { q: 'À quels outils pouvez-vous vous brancher, et existe-t-il des subventions?', a: "Les agents se branchent sur Microsoft 365, SharePoint, Google Workspace, HubSpot, Salesforce, QuickBooks, Acomba, PostgreSQL et vos API internes (souvent via MCP). Les mandats peuvent aussi être structurés pour appuyer vos demandes auprès de programmes comme ESSOR (Investissement Québec), Prompt ou Scale AI selon votre admissibilité." },
         { q: 'Comment commencer?', a: "Réservez un appel gratuit de 30 minutes. On examine un processus ensemble et je vous dis franchement si l'IA en vaut la peine." }
       ]
