@@ -10,7 +10,10 @@ export const GET: APIRoute = async () => {
     { en: '/', fr: '/fr/' },
     ...services.map((s) => ({ en: servicePath(s, 'en'), fr: servicePath(s, 'fr') })),
     { en: privacyPath.en, fr: privacyPath.fr },
-    { en: '/blog/', fr: '/fr/blogue/' }
+    { en: '/blog/', fr: '/fr/blogue/' },
+    { en: '/cococolor/', fr: '/fr/cococouleur/' },
+    { en: '/cococolor/privacy/', fr: '/fr/cococouleur/confidentialite/' },
+    { en: '/cococolor/support/', fr: '/fr/cococouleur/soutien/' }
   ];
 
   const entries: Entry[] = [];

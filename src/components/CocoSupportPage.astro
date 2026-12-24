@@ -1,0 +1,99 @@
+---
+import { CONTACT_EMAIL, type Locale } from '../i18n/config';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const fr = locale === 'fr';
+const privacyHref = fr ? '/fr/cococouleur/confidentialite/' : '/cococolor/privacy/';
+const mail = `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
+
+const faqs = fr
+  ? [
+      {
+        q: 'Comment accéder aux réglages et aux achats (Verrou parental) ?',
+        a: 'Touchez le bouton cadenas en haut à droite de l’écran d’accueil et répondez à la petite question de mathématiques réservée aux parents.'
+      },
+      {
+        q: 'Qu’est-ce qui est gratuit à vie ?',
+        a: 'Les 28 dessins de départ, tous les pinceaux Pro Metal, les 8 tons de peau, les 6 motifs magiques, le dessin libre kaléidoscope, le mode Nuit Fluo, le Monde de Coco, l’export PDF et les contours photo sur l’appareil sont gratuits sans publicité.'
+      },
+      {
+        q: 'Comment gérer ou annuler un abonnement Passe Magique Coco ?',
+        a: 'Ouvrez Réglages → votre identifiant Apple → Abonnements sur votre iPad ou utilisez le lien « Gérer l’abonnement » dans l’espace Parents. L’abonnement se renouvelle automatiquement sauf annulation au moins 24 heures avant la fin de la période en cours.'
+      },
+      {
+        q: 'Comment restaurer mes achats sur un nouvel iPad ?',
+        a: 'Ouvrez l’espace Parents (cadenas), entrez dans Passe Magique Coco et touchez « Restaurer les achats » avec le même identifiant Apple.'
+      },
+      {
+        q: 'La langue de l’application suit-elle mon iPad ?',
+        a: 'Oui ! CocoCouleur s’affiche automatiquement en français lorsque votre iPad est en français, et en anglais (CocoColor) dans les autres cas.'
+      }
+    ]
+  : [
+      {
+        q: 'How do I reach Parent Settings and purchases?',
+        a: 'Tap the lock icon in the top-right corner of the Home screen and solve the quick math question to unlock the Parent Gate.'
+      },
+      {
+        q: 'What stays free forever?',
+        a: 'All 28 starter drawings, Pro Metal brushes, 8 inclusive skin tones, 6 pattern fills, freestyle kaleidoscope canvas, Glow Night Mode, Play World, PDF printing, and on-device photo outlines are 100% free with zero ads.'
+      },
+      {
+        q: 'How do I manage or cancel Coco Magic Pass?',
+        a: 'Open iPad Settings → your Apple ID → Subscriptions, or tap “Manage Subscription” inside the Parent area. Subscriptions auto-renew unless canceled at least 24 hours before the end of the current period.'
+      },
+      {
+        q: 'How do I restore purchases on another iPad?',
+        a: 'Unlock the Parent Gate, open Coco Magic Pass, and tap “Restore Purchases” while signed into the same Apple ID.'
+      },
+      {
+        q: 'How do English and French languages work?',
+        a: 'The app automatically follows your iPad language: French displays CocoCouleur and English (or any other language fallback) displays CocoColor.'
+      }
+    ];
+---
+<section class="section">
+  <div class="container coco-support">
+    <p class="eyebrow">{fr ? 'CocoCouleur · Soutien' : 'CocoColor · Support'}</p>
+    <h1 class="h-section">{fr ? 'Soutien aux parents & FAQ' : 'Parent Support & FAQ'}</h1>
+    <p class="muted" set:html={fr ? `Besoin d’aide ? Écrivez directement à ${mail} et nous vous répondrons rapidement.` : `Need help? Email ${mail} directly and we will get back to you promptly.`} />
+
+    {faqs.map((item) => (
+      <section>
+        <h2>{item.q}</h2>
+        <p>{item.a}</p>
+      </section>
+    ))}
+
+    <section>
+      <h2>{fr ? 'Documents légaux' : 'Legal documents'}</h2>
+      <p>
+        <a href={privacyHref}>{fr ? 'Politique de confidentialité' : 'Privacy Policy'}</a>
+        {' · '}
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener" target="_blank">Apple Standard EULA</a>
+        {' · '}
+        <a href="https://apps.apple.com/account/subscriptions" rel="noopener" target="_blank">{fr ? 'Gérer les abonnements Apple' : 'Manage Apple Subscriptions'}</a>
+      </p>
+    </section>
+  </div>
+</section>
+
+<style>
+  .coco-support {
+    max-width: 760px;
+    display: grid;
+    gap: var(--space-5);
+  }
+  .coco-support h2 {
+    font-size: var(--step-2);
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-2);
+  }
+  .coco-support p {
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
+</style>

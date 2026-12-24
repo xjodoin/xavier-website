@@ -1,0 +1,149 @@
+---
+import { CONTACT_EMAIL, type Locale } from '../i18n/config';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const fr = locale === 'fr';
+const updated = new Intl.DateTimeFormat(fr ? 'fr-CA' : 'en-CA', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC'
+}).format(new Date('2026-12-24T12:00:00Z'));
+const mail = `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
+
+const sections = fr
+  ? [
+      {
+        h: 'Responsable de la protection des renseignements personnels',
+        p: [
+          `Xavier Jodoin (Montréal, Québec) est responsable de l’application CocoCouleur (appelée CocoColor en anglais) et de la protection des renseignements personnels conformément à la Loi 25 du Québec et aux principes de la COPPA. Pour toute question ou demande : ${mail}.`
+        ]
+      },
+      {
+        h: 'Ce que nous NE faisons PAS',
+        list: [
+          'Aucune publicité tierce.',
+          'Aucun SDK de traçage publicitaire, d’analyse comportementale ou de courtier de données.',
+          'Aucune vente, location ou utilisation des dessins, photos ou voix d’enfants à des fins de marketing ou de profilage.'
+        ]
+      },
+      {
+        h: 'Données traitées et finalités',
+        list: [
+          '<strong>Dessins enregistrés localement :</strong> toutes les créations de votre enfant restent privées sur votre iPad (sauf si un parent choisit de les enregistrer dans Photos ou de les partager).',
+          '<strong>Photos (Caméra Magique / Retouche) :</strong> lorsqu’un utilisateur déclenche une transformation cloud, la photo est transmise de façon chiffrée à nos serveurs Firebase / Gemini uniquement pour générer la page à colorier demandée. Aucun compte nominatif n’est requis.',
+          '<strong>Audio vocal (Demande à Coco / Voix en direct) :</strong> la voix est utilisée uniquement pour transcrire l’idée de dessin ou répondre en direct avec Coco, puis n’est pas conservée à des fins publicitaires.',
+          '<strong>Identifiant d’installation anonyme et achats :</strong> l’application génère un identifiant aléatoire (stocké dans le Trousseau iOS) pour gérer les quotas mensuels cloud et valider les achats Apple StoreKit 2 sans demander le nom, le courriel ou l’âge de l’enfant.'
+        ]
+      },
+      {
+        h: 'Protection des enfants et verrou parental',
+        p: [
+          'Tous les achats intégrés, liens externes, réglages et documents légaux sont strictement protégés derrière un verrou parental mathématique. Les 28 dessins de départ, les pinceaux Pro, le dessin libre, le Monde de Coco et les contours sur l’appareil fonctionnent entièrement hors ligne.'
+        ]
+      },
+      {
+        h: 'Fournisseurs techniques et traitement hors Québec',
+        p: [
+          'Les fonctionnalités cloud (transformation photo, création vocale et voix en direct) s’appuient sur Google Cloud / Firebase (États-Unis) et les achats intégrés sur Apple StoreKit 2, soumis à leurs engagements contractuels de confidentialité et de sécurité.'
+        ]
+      },
+      {
+        h: 'Droits des parents',
+        list: [
+          `Demander des précisions, l’accès ou la suppression des données liées à votre identifiant d’installation en écrivant à ${mail}.`,
+          'Supprimer toutes les créations locales simplement en supprimant l’application de votre iPad.',
+          'Porter plainte auprès de la <a href="https://www.cai.gouv.qc.ca/" rel="noopener" target="_blank">Commission d’accès à l’information du Québec</a>.'
+        ]
+      }
+    ]
+  : [
+      {
+        h: 'Person in charge of personal information',
+        p: [
+          `Xavier Jodoin (Montréal, Québec, Canada) operates CocoColor (known as CocoCouleur in French) and is responsible for personal information protection under Québec’s Law 25 and COPPA-aligned children’s privacy principles. Contact: ${mail}.`
+        ]
+      },
+      {
+        h: 'What we do NOT do',
+        list: [
+          'No third-party advertisements.',
+          'No third-party ad-tracking, behavioral analytics, or data-broker SDKs.',
+          'No selling, renting, or using children’s drawings, photos, or voice data for advertising or profiling.'
+        ]
+      },
+      {
+        h: 'Data processed and why',
+        list: [
+          '<strong>On-device artwork:</strong> all drawings and coloring progress stay privately on your iPad unless a parent chooses to export or save them to Photos.',
+          '<strong>Photos (Photo Magic &amp; Magic Fix):</strong> when a user invokes a cloud transformation, the image is sent over HTTPS to our Firebase / Gemini backend solely to generate the requested coloring page or storybook illustration. No name or account is required.',
+          '<strong>Voice audio (Ask Coco! &amp; Live Voice):</strong> audio is processed strictly to transcribe drawing requests or generate friendly in-session Coco replies, and is never used for advertising.',
+          '<strong>Anonymous installation ID &amp; purchases:</strong> the app creates a random installation ID stored in the iOS Keychain solely to track monthly cloud quotas and validate Apple StoreKit 2 purchases—without collecting a child’s name, email, or location.'
+        ]
+      },
+      {
+        h: 'Children’s safety &amp; Parent Gate',
+        p: [
+          'All in-app purchases, external links, legal pages, and settings are strictly protected behind a math Parent Gate. All 28 starter drawings, Pro brushes, freestyle canvas, Play World, PDF export, and on-device photo outlines work without any account or internet connection.'
+        ]
+      },
+      {
+        h: 'Service providers &amp; cross-border processing',
+        p: [
+          'Optional cloud creation features are processed by Google Cloud / Firebase (United States), and in-app purchases are handled by Apple StoreKit 2 under their respective security and privacy commitments.'
+        ]
+      },
+      {
+        h: 'Parental rights',
+        list: [
+          `Request information about or deletion of quota records tied to your installation ID by writing to ${mail}.`,
+          'Remove all local artwork and preferences at any time by deleting the app from your iPad.',
+          'File a privacy complaint with the <a href="https://www.cai.gouv.qc.ca/" rel="noopener" target="_blank">Commission d’accès à l’information du Québec</a>.'
+        ]
+      }
+    ];
+---
+<section class="section">
+  <div class="container privacy">
+    <p class="eyebrow">{fr ? 'CocoCouleur · Confidentialité' : 'CocoColor · Privacy'}</p>
+    <h1 class="h-section">{fr ? 'Politique de confidentialité' : 'Privacy Policy'}</h1>
+    <p class="muted">{fr ? 'Dernière mise à jour :' : 'Last updated:'} {updated}</p>
+    {sections.map((s) => (
+      <section>
+        <h2>{s.h}</h2>
+        {s.p?.map((p) => <p set:html={p} />)}
+        {s.list && (
+          <ul>
+            {s.list.map((li) => <li set:html={li} />)}
+          </ul>
+        )}
+      </section>
+    ))}
+  </div>
+</section>
+
+<style>
+  .privacy {
+    max-width: 760px;
+    display: grid;
+    gap: var(--space-6);
+  }
+  .privacy h2 {
+    font-size: var(--step-2);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
+  }
+  .privacy p,
+  .privacy li {
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
+  .privacy ul {
+    display: grid;
+    gap: var(--space-3);
+    padding-left: 1.25rem;
+  }
+</style>

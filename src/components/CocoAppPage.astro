@@ -1,0 +1,105 @@
+---
+import { CONTACT_EMAIL, type Locale } from '../i18n/config';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const fr = locale === 'fr';
+const privacyHref = fr ? '/fr/cococouleur/confidentialite/' : '/cococolor/privacy/';
+const supportHref = fr ? '/fr/cococouleur/soutien/' : '/cococolor/support/';
+const mail = `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
+---
+<section class="section">
+  <div class="container coco-page">
+    <p class="eyebrow">{fr ? 'Application iPad pour enfants (2 à 8 ans)' : 'iPad app for kids (ages 2–8)'}</p>
+    <h1 class="h-section">{fr ? 'CocoCouleur' : 'CocoColor'}</h1>
+    <p class="muted">
+      {fr
+        ? 'Un studio de coloriage joyeux, bilingue et sans publicité animé par Coco le caméléon. Transformez vos photos ou les idées vocales de votre enfant en pages à colorier prêtes à peindre.'
+        : 'A joyful, bilingual, ad-free coloring studio hosted by Coco the chameleon. Turn real-world photos or your child’s spoken ideas into bold coloring pages ready to paint.'}
+    </p>
+
+    <section>
+      <h2>{fr ? 'Ce que les enfants adorent' : 'What kids love'}</h2>
+      <ul>
+        {fr ? (
+          <>
+            <li><strong>Caméra Magique :</strong> prenez un jouet, un animal ou un dessin en photo pour créer un coloriage aux contours nets.</li>
+            <li><strong>Demande à Coco ! :</strong> l’enfant dit ce qu’il imagine (ex. un « dinosaure pirate ») et Coco le dessine.</li>
+            <li><strong>Studio d’art complet :</strong> 28 dessins gratuits à vie, pinceaux tactiles Metal (crayon, feutre, aquarelle, paillettes), 8 tons de peau, 6 motifs magiques, mode Nuit Fluo et kaléidoscope ×4.</li>
+            <li><strong>Monde de Coco :</strong> faites vivre vos coloriages dans les scènes Espace, Océan et Château.</li>
+            <li><strong>Cahiers à imprimer :</strong> exportez des livres PDF personnalisés avec le prénom de votre enfant.</li>
+          </>
+        ) : (
+          <>
+            <li><strong>Photo Magic:</strong> snap a toy, pet, or drawing to create clean, closed cartoon coloring outlines.</li>
+            <li><strong>Ask Coco! Voice Magic:</strong> kids say whatever they imagine (like a “pirate dinosaur”) and Coco draws it.</li>
+            <li><strong>Pro-grade kid art studio:</strong> 28 free starter drawings, tactile Metal brushes (crayon, marker, watercolor, glitter), 8 inclusive skin tones, 6 magic patterns, Neon Glow Mode &amp; 4× kaleidoscope canvas.</li>
+            <li><strong>Play World:</strong> bring finished drawings to life in animated Space, Ocean, and Castle scenes.</li>
+            <li><strong>Printable coloring books:</strong> export crisp PDFs with your child’s name and an optional illustrated cover.</li>
+          </>
+        )}
+      </ul>
+    </section>
+
+    <section>
+      <h2>{fr ? 'Pensé pour la tranquillité des parents' : 'Built for parent peace of mind'}</h2>
+      <ul>
+        {fr ? (
+          <>
+            <li>Zéro publicité tierce, zéro traçage, zéro vente de données.</li>
+            <li>Verrou parental mathématique protégeant tous les achats, liens externes et réglages.</li>
+            <li>Les 28 dessins de départ, les pinceaux Pro, le dessin libre, le Monde de Coco et les contours hors ligne restent gratuits à vie.</li>
+            <li>Passe Magique Coco optionnelle et Packs Étincelle/Famille uniques pour plus de créations cloud et de Voix Coco en direct.</li>
+          </>
+        ) : (
+          <>
+            <li>Zero third-party ads, zero tracking SDKs, and zero data selling.</li>
+            <li>Kid-proof math Parent Gate protecting all purchases, external links, and settings.</li>
+            <li>All 28 starter drawings, Pro brushes, freestyle canvas, Play World, PDF printing, and on-device outlines stay free forever.</li>
+            <li>Optional Coco Magic Pass subscriptions and one-time Spark/Family Packs unlock extra monthly cloud creations and Live Coco Voice time.</li>
+          </>
+        )}
+      </ul>
+    </section>
+
+    <section>
+      <h2>{fr ? 'Liens utiles' : 'Helpful links'}</h2>
+      <p class="coco-links">
+        <a class="btn btn-ghost" href={supportHref}>{fr ? 'Soutien aux parents & FAQ' : 'Parent Support & FAQ'}</a>
+        <a class="btn btn-ghost" href={privacyHref}>{fr ? 'Politique de confidentialité' : 'Privacy Policy'}</a>
+      </p>
+      <p set:html={fr ? `Une question ? Écrivez à ${mail}.` : `Questions? Email ${mail}.`} />
+    </section>
+  </div>
+</section>
+
+<style>
+  .coco-page {
+    max-width: 760px;
+    display: grid;
+    gap: var(--space-6);
+  }
+  .coco-page h2 {
+    font-size: var(--step-2);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
+  }
+  .coco-page p,
+  .coco-page li {
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
+  .coco-page ul {
+    display: grid;
+    gap: var(--space-3);
+    padding-left: 1.25rem;
+  }
+  .coco-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+</style>
