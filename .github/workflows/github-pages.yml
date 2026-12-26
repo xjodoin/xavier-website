@@ -43,6 +43,19 @@ jobs:
           # Optional Cloudflare Web Analytics token for cookieless aggregate stats
           PUBLIC_CF_BEACON_TOKEN: ${{ vars.PUBLIC_CF_BEACON_TOKEN }}
 
+      - name: Checkout TorpedoQuery docs
+        uses: actions/checkout@v4
+        with:
+          repository: xjodoin/torpedoquery
+          ref: gh-pages
+          path: _torpedoquery-docs
+
+      - name: Bundle TorpedoQuery docs
+        run: |
+          mkdir -p dist/torpedoquery
+          cp -R _torpedoquery-docs/. dist/torpedoquery/
+          rm -rf dist/torpedoquery/.git dist/torpedoquery/CNAME dist/torpedoquery/.nojekyll dist/torpedoquery/404.html
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -21,6 +21,7 @@ export const GET: APIRoute = () => {
     '',
     ...aiSearchBots.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', '']),
     `Sitemap: ${absolute('/sitemap.xml')}`,
+    `Sitemap: ${absolute('/torpedoquery/sitemap.xml')}`,
     ''
   ].join('\n');
 
