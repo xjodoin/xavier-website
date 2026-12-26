@@ -1,7 +1,8 @@
 ---
-title: "How much does an AI agent cost for a Québec SMB? (ROI & grants)"
-description: "What drives the budget for a custom AI agent or model in Montréal and Québec, how to calculate ROI in hours saved, and how Québec and Canadian grants fit in."
+title: "How much does an AI agent cost in Québec?"
+description: "Estimate a custom AI agent budget for your Québec business. Compare setup and monthly costs, calculate payback on quote requests and explore grants."
 publishDate: "2026-12-09"
+updatedDate: "2026-12-26"
 lang: en
 translationKey: "ai-agent-cost-roi-grants"
 tags:
@@ -9,7 +10,7 @@ tags:
   - business
 ---
 
-Before investing in AI, most SMB owners ask three practical questions: **what actually drives the cost, how do we measure payback, and can Québec or Canadian grants help?** Here is how to evaluate it realistically in Montréal and across Québec.
+**Budget for the initial build and the cost of running it.** A first pilot typically takes 3–6 weeks. I quote it at an hourly rate or a fixed price after a free 30-minute review. Connecting a shared inbox to read incoming requests is a smaller project than writing approved quotes back to a CRM and an accounting system.
 
 ## What drives the cost of a custom AI agent?
 
@@ -22,7 +23,7 @@ Project cost has less to do with "AI" itself than with **how many systems need t
 | **First AI agent pilot** | 3–6 weeks | **Hourly or fixed-price proposal after discovery** | Agent wired to live tools, human approval, audit logs, team handoff |
 | **Custom AI model** | 4–8 weeks | **Hourly or fixed-price proposal after discovery** | Evaluation set, training/fine-tuning, server, mobile or WebGPU export |
 
-Watch out for both extremes: theoretical strategy slide decks with no working software shipped, and generic subscriptions that never connect to your pricing rules, CRM or internal documents.
+> **What would your pilot involve?** Bring one sample request with fictional data and a list of the tools your team uses. [Explore custom AI agents for small businesses](/services/ai-agents/) or [ask Xavier Jodoin for a free 30-minute call](mailto:hello@xavierjodoin.com).
 
 ## What are the ongoing costs after launch?
 
@@ -34,14 +35,13 @@ For repeating workflows like email triage or quote drafting, per-task API usage 
 
 Measure the weekly staff hours spent on one repetitive task today, then add the value of faster turnaround times and fewer manual re-entry mistakes.
 
-Take a realistic Montréal distribution or service SMB:
+### Example of a quote desk handling 24 requests a day
 
-- **Target workflow:** triaging incoming quote requests, looking up customer records and drafting quotes.
-- **Before the agent:** 25 requests/day × 10 minutes = ~4 hours/day (~80 hours/month).
-- **With an agent + 1-click human approval:** 2 minutes per request = ~16 hours/month, freeing **~64 hours per month** (roughly a day and a half of team capacity every week).
-- **Additional gains:** replies sent in minutes instead of end-of-day, fewer pricing or data-entry mistakes, and reusable connectors that make the second workflow faster to ship.
+Suppose each quote takes 10 minutes today and 2 minutes to check after an agent prepares the draft. Over 20 working days, that frees **64 hours a month** (24 × 8 minutes × 20 ÷ 60).
 
-The right comparison is never "what does AI cost?" It is "how many hours a month is this manual task costing our team today?" For help picking that first workflow, see [AI agents for Québec SMBs: where to start](/blog/ai-agents-quebec-smb-where-to-start/).
+For illustration, suppose a build costs $7,200 CAD and ongoing expenses total $160 a month. At $40 per productive hour, the time recovered is worth $2,560 a month. That gives a payback period of **three months** ($7,200 ÷ $2,400). Your quote will depend on scope. Time saved translates into cash only if it reduces expenses or generates revenue.
+
+To pick a first task, see [where to start with AI agents](/blog/ai-agents-quebec-smb-where-to-start/).
 
 ## Are Québec or Canadian grants available?
 

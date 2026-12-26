@@ -1,7 +1,8 @@
 ---
-title: "Combien coûte un agent IA pour une PME au Québec? (ROI et subventions)"
-description: "Ce qui influence le budget d'un projet d'agent IA ou de modèle sur mesure pour une PME au Québec, comment calculer le retour sur investissement en heures économisées et les pistes de subventions."
+title: "Combien coûte un agent IA pour une PME au Québec?"
+description: "Estimez le coût initial et les frais mensuels d’un agent IA. Calculez le délai de récupération avec un exemple de soumissions et explorez les aides au Québec."
 publishDate: "2026-12-09"
+updatedDate: "2026-12-26"
 lang: fr
 translationKey: "ai-agent-cost-roi-grants"
 tags:
@@ -9,7 +10,7 @@ tags:
   - business
 ---
 
-Avant d'investir dans l'intelligence artificielle, la plupart des dirigeants de PME posent trois questions très concrètes : **qu'est-ce qui détermine le coût d'un projet, en combien de temps est-ce rentable, et existe-t-il de l'aide financière au Québec?** Voici comment évaluer le tout de façon réaliste à Montréal et partout au Québec.
+**Prévoyez le coût de développement et les frais mensuels.** Un premier projet pilote prend généralement de 3 à 6 semaines. Je propose un tarif horaire ou un forfait après un appel gratuit de 30 minutes. Lire les demandes reçues dans une boîte partagée demande moins de travail que d’inscrire les soumissions approuvées dans un CRM et un logiciel comptable.
 
 ## Qu'est-ce qui détermine le coût d'un agent IA pour une PME?
 
@@ -22,7 +23,7 @@ Le budget d'un projet d'agent IA dépend moins de l'IA elle-même que du **nombr
 | **Premier agent IA pilote** | 3 à 6 semaines | **Sur proposition (taux horaire ou forfait) après l'appel découverte** | Agent branché sur vos vrais outils, approbation humaine, journalisation, formation |
 | **Modèle d'IA sur mesure** | 4 à 8 semaines | **Sur proposition (taux horaire ou forfait) après l'appel découverte** | Jeu d'évaluation, entraînement/ajustement, exportation (serveur, mobile ou WebGPU) |
 
-Méfiez-vous des deux extrêmes : les grandes présentations théoriques sans code livré en production, et les abonnements génériques qui ne se branchent pas sur vos vraies données ni vos règles d'affaires.
+> **Que faudrait-il pour votre projet pilote?** Préparez une demande fictive et la liste des outils de votre équipe. [Découvrez les agents IA sur mesure pour PME](/fr/services/agents-ia/) ou [demandez un appel gratuit de 30 minutes avec Xavier Jodoin](mailto:hello@xavierjodoin.com).
 
 ## Quels sont les coûts récurrents après la mise en ligne?
 
@@ -34,14 +35,13 @@ Pour des tâches comme le tri de courriels ou la préparation de soumissions, le
 
 La règle simple consiste à mesurer les heures récupérées chaque semaine sur une tâche répétitive, puis à vérifier si l'automatisation réduit aussi les erreurs coûteuses ou les délais qui font perdre des ventes.
 
-Prenons un exemple réaliste de PME de services ou de distribution dans le Grand Montréal :
+### Exemple d’une équipe qui traite 24 demandes de soumission par jour
 
-- **Tâche ciblée :** triage des demandes de prix, recherche dans le CRM et préparation des soumissions.
-- **Avant l'agent :** 25 demandes/jour × 10 minutes = ~4 heures/jour (~80 heures/mois).
-- **Avec l'agent + approbation humaine en 1 clic :** 2 minutes par demande = ~16 heures/mois, soit **~64 heures libérées par mois** (l'équivalent d'environ une journée et demie par semaine).
-- **Autres gains mesurables :** réponses envoyées en quelques minutes plutôt qu'en fin de journée, moins d'erreurs de prix ou de saisie, et des connecteurs réutilisables pour le processus suivant.
+Supposons qu’une soumission prenne 10 minutes à préparer et qu’il suffise de 2 minutes pour vérifier le brouillon de l’agent. Sur 20 jours ouvrables, vous récupérez **64 heures par mois** (24 × 8 minutes × 20 ÷ 60).
 
-La bonne question n'est donc jamais « combien coûte l'IA », mais « combien d'heures par mois ce processus coûte-t-il à mon équipe aujourd'hui ». Pour choisir ce premier cas, consultez notre guide [Agents IA pour PME au Québec : par où commencer?](/fr/blogue/agents-ia-pme-quebec-par-ou-commencer/).
+Prenons un exemple fictif en dollars canadiens. Le projet coûte 7 200 $ et les frais mensuels s’élèvent à 160 $. À 40 $ par heure productive, le temps récupéré vaut 2 560 $ par mois. Le projet serait donc amorti en **trois mois** (7 200 $ ÷ 2 400 $). Le devis dépendra du mandat. Le temps récupéré ne devient un gain financier que si les dépenses diminuent ou si les revenus augmentent.
+
+Pour choisir une première tâche, consultez [notre guide sur les agents IA pour PME](/fr/blogue/agents-ia-pme-quebec-par-ou-commencer/).
 
 ## Quelles subventions IA existent pour les PME au Québec?
 

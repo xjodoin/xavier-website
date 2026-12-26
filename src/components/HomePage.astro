@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import SiteSearch from './SiteSearch.astro';
 import { projectPath } from '../i18n/config';
+import RangefindProof from './RangefindProof.astro';
 import Icon from './Icon.astro';
 import AgentFlow from './AgentFlow.astro';
 import Faq from './Faq.astro';
@@ -110,6 +111,7 @@ const others = products.filter((p) => !p.featured);
         </article>
       ))}
     </div>
+    <RangefindProof locale={locale} context="home" />
     <div class="principles reveal">
       <p class="principles__title">{c.services.principlesTitle}</p>
       <ul>

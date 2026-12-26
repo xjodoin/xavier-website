@@ -1,0 +1,52 @@
+---
+import { projectPath, type Locale } from '../i18n/config';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  context: 'home' | 'consulting' | 'agents';
+}
+const { locale, context } = Astro.props;
+const fr = locale === 'fr';
+const example = {
+  home: fr
+    ? 'Essayez « agents IA » sur ce site. Votre navigateur consulte un index bilingue que je génère en Rust. Un agent IA peut interroger ce même index avec MCP.'
+    : 'Try “AI agents” on this site. Your browser searches a bilingual index I build in Rust. An AI agent can search the same index through MCP.',
+  consulting: fr
+    ? 'Votre équipe cherche souvent une clause de garantie? Je vérifie d’abord si elle peut retrouver le bon passage avec une simple recherche. On peut ensuite décider si la rédaction assistée justifie son coût.'
+    : 'If your team keeps looking up warranty terms, I first test whether a simple search finds the right clause. Then we can decide whether drafting replies with AI is worth the extra cost.',
+  agents: fr
+    ? 'Un agent peut interroger l’index avec MCP, trouver la politique de retour et citer la source dans un brouillon. Si deux versions se contredisent, il peut demander à un membre de l’équipe de trancher.'
+    : 'An agent can search the index through MCP, find a return policy and cite it in a draft reply. If two versions disagree, the agent can flag the conflict for a teammate to resolve.'
+}[context];
+---
+<section class="example" aria-labelledby="rangefind-proof">
+  <div>
+    <p class="eyebrow">{fr ? 'Projet libre · Xavier Jodoin' : 'Open source · Xavier Jodoin'}</p>
+    <h2 id="rangefind-proof">{context === 'consulting'
+      ? (fr ? 'Une simple recherche suffit-elle?' : 'Would a simple search do the job?')
+      : (fr ? 'Comment un agent IA trouve-t-il ses sources?' : 'How does an AI agent find its sources?')}</h2>
+  </div>
+  <div>
+    <p>{fr
+      ? 'J’ai créé Rangefind, le moteur de recherche libre qui permet aux lecteurs et aux agents IA de consulter les pages de ce site.'
+      : 'I built Rangefind, the open-source search engine that lets readers and AI agents search the pages on this site.'} {example}</p>
+    <a class="link-arrow" href={projectPath[locale]} data-track="rangefind_case">
+      {fr ? 'Essayer Rangefind et voir son architecture' : 'Try Rangefind and see how it works'}
+      <Icon name="arrow" size={16} />
+    </a>
+  </div>
+</section>
+<style>
+  .example {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-6);
+    margin-top: var(--space-10);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--line-strong);
+    color: var(--ink-2);
+  }
+  h2 { margin-top: var(--space-3); font-size: var(--step-2); color: var(--ink); text-wrap: balance; }
+  a { margin-top: var(--space-4); }
+</style>

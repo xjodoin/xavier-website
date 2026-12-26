@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteSearch from './SiteSearch.astro';
 import { absolute, blogPostPath, bookingHref, homePath, projectPath, siteSearchMcp, htmlLang, type Locale } from '../i18n/config';
+import { serviceById, servicePath } from '../i18n/content';
 import { productSchemas, webPage } from '../i18n/schema';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -29,7 +30,7 @@ const schema = [
   <article class="section container">
     <header class="section-head">
       <p class="eyebrow">{fr ? 'Étude de cas' : 'Case study'} · Xavier Jodoin · Montréal</p>
-      <h1 class="h-section">{fr ? 'Rangefind, un moteur de recherche sans serveur dédié' : 'Rangefind, a search engine without a search server'}</h1>
+      <h1 class="h-section" data-search-topic={software.name}>{fr ? 'Rangefind, un moteur de recherche sans serveur dédié' : 'Rangefind, a search engine without a search server'}</h1>
       <p class="lead">{fr
         ? 'J’ai créé Rangefind pour qu’un site puisse publier son moteur de recherche aussi simplement qu’une page Web. Essayez-le sur mes articles et mes services dans les deux langues.'
         : 'I built Rangefind so a site could publish its search engine as easily as a web page. Try it on my articles and services in English and French.'}</p>
@@ -59,6 +60,12 @@ const schema = [
       <p>For OpenStreetMap I partition the data by region to narrow the area each query has to cover. Local coverage varies. For an AI agent I can expose a named index through MCP and ask the agent to cite the page it used. I keep confidential documents out of the public index.</p>
       <p>This design suits material published in batches. For stock that changes with every sale, I would check the order system before promising availability to a customer.</p>
     </>)}
+    <h2>{fr ? 'Comment adapter cette recherche à votre PME?' : 'How would this work for your business?'}</h2>
+    <p>{fr ? (
+      <>Pour un service après-vente, je commencerais par dix questions sur les garanties. En <a href={servicePath(serviceById('consulting'), locale)} data-track="case_service_click">consultation IA</a>, on vérifie si chaque résultat renvoie à la bonne clause et qui peut la consulter. Un <a href={servicePath(serviceById('agents'), locale)} data-track="case_service_click">agent IA sur mesure</a> peut ensuite citer cette clause dans un brouillon que votre équipe valide.</>
+    ) : (
+      <>For a support team, I’d start with ten warranty questions. During an <a href={servicePath(serviceById('consulting'), locale)} data-track="case_service_click">AI consulting engagement</a>, we’d check whether each search finds the right clause and who can access it. A <a href={servicePath(serviceById('agents'), locale)} data-track="case_service_click">custom AI agent</a> could then cite that clause in a reply for your team to review.</>
+    )}</p>
     <h2>{fr ? 'Interroger ce site avec MCP' : 'Search this site through MCP'}</h2>
     <p>{siteSearchMcp.intro[locale]}</p>
     <pre><code>{siteSearchMcp.command}</code></pre>
