@@ -96,7 +96,7 @@ const t = {
 <script>
   const KEY = 'consent';
   const banner = document.querySelector<HTMLElement>('[data-consent]');
-  const w = window as unknown as { __loadAnalytics?: () => void; gtag?: (...args: unknown[]) => void };
+  const w = window as unknown as { __gaLoaded?: boolean; __loadAnalytics?: () => void; gtag?: (...args: unknown[]) => void };
 
   const read = () => {
     try {
@@ -126,6 +126,7 @@ const t = {
       w.__loadAnalytics?.();
     } else {
       w.gtag?.('consent', 'update', { analytics_storage: 'denied' });
+      w.__gaLoaded = false;
       clearGaCookies();
     }
     if (banner) banner.hidden = true;

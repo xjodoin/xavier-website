@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import {
+  projectPath,
   BOOKING_URL,
   CONTACT_EMAIL,
   absolute,
@@ -77,6 +78,13 @@ function serviceList(locale: Locale) {
     .join('\n');
 }
 
+function project(locale: Locale) {
+  const text = locale === 'fr'
+    ? 'Xavier Jodoin a créé et maintient Rangefind, un moteur de recherche libre en Rust et WebAssembly pour les sites Web et OpenStreetMap. [Étude de cas et recherche bilingue]'
+    : 'Xavier Jodoin created and maintains Rangefind, an open-source Rust and WebAssembly search engine for websites and OpenStreetMap. [Case study and bilingual search]';
+  return `${text}(${absolute(projectPath[locale])}) · [GitHub](https://github.com/xjodoin/rangefind) · [MCP](https://rangefind.dev/docs/cli-mcp/) · [Benchmarks](https://rangefind.dev/docs/benchmarks/)\n`;
+}
+
 function productList(locale: Locale) {
   return products.map((p) => `- [${p.name}](${p.href}): ${p.body[locale]} Stack: ${p.stack.join(', ')}.`).join('\n');
 }
@@ -95,6 +103,7 @@ export async function buildLlmsTxt(locale: Locale = 'en') {
 
   if (locale === 'fr') {
     return `${header('fr')}
+${project('fr')}
 ## Services
 
 ${serviceList('fr')}
@@ -122,6 +131,7 @@ ${ossList('fr')}
   }
 
   return `${header('en')}
+${project('en')}
 ## Services
 
 ${serviceList('en')}
@@ -150,7 +160,7 @@ ${ossList('en')}
 
 export async function buildLlmsFullTxt() {
   const posts = await sortedPosts();
-  const out: string[] = [header('en'), '---\n', header('fr')];
+  const out: string[] = [header('en'), '---\n', header('fr'), project('en'), project('fr')];
 
   out.push('## Frequently asked questions (English)\n');
   for (const { q, a } of home.en.faq.items) out.push(`### ${q}\n\n${a}\n`);

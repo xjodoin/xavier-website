@@ -50,3 +50,34 @@ The deploy workflow passes optional repository variables from **Settings → Sec
 - `PUBLIC_GOOGLE_ANALYTICS_ID`: GA4 measurement ID (`G-…`); only loads after explicit Law 25 consent and never on `localhost`.
 - `PUBLIC_BOOKING_URL`: optional direct booking link (Cal.com / Google Calendar Appointment Schedule) used on primary "Book a call" CTAs (falls back to `mailto:`).
 - `PUBLIC_CF_BEACON_TOKEN`: optional Cloudflare Web Analytics token for cookieless aggregate page-view counts.
+
+## Rangefind
+
+Use Node 22+ and stable Rust with Cargo. The first `npm run build` installs the
+locked Rangefind 1.7.1 builder under node_modules. Keep its Git revision in
+`search:install` aligned with the exact npm version. A clean `npm ci` clears
+the builder. The build indexes canonical sitemap pages, excludes code and UI
+controls, and checks English and French results. Use `npm run preview` for
+search testing. Astro’s HTML dev server does not build the index, and its
+preview server decodes compressed pack slices prematurely.
+
+The project pages link to published article pairs whose translation keys
+start with `rangefind-`. Run the same search on both pages, inspect HTTP 206
+responses, and try an unknown term to exercise the WebAssembly fallback.
+
+## Measuring discovery
+
+Compare complete 28-day windows in GA4. On rangefind.dev inspect
+`creator_click` by page. On xavierjodoin.com compare session sources
+rangefind.dev, github.com and AI referrals by landing page and language.
+Review `rangefind_case`, `rangefind_article`, `rangefind_search`,
+`rangefind_result` and `rangefind_source` alongside `book_call` and
+`email_click`. Search terms are excluded. Contact clicks indicate intent.
+Count confirmed inquiries separately.
+
+In Search Console, compare both project URLs and their articles by query,
+country and page. Check sitemap discovery and indexing before interpreting
+impressions. Record dated English and French search samples for “who created
+Rangefind” and “Montréal AI agent developer”, noting whether the response
+names Xavier and links to the project. AI citations and referral sessions
+measure different things.

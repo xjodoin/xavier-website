@@ -177,7 +177,14 @@ const toc = headings.filter((h) => h.depth === 2);
     border-radius: 0 var(--radius) var(--radius) 0;
   }
 
+  .prose {
+    overflow-wrap: anywhere;
+  }
+
   .prose :global(table) {
+    display: block;
+    overflow-x: auto;
+    overflow-wrap: normal;
     width: 100%;
     border-collapse: collapse;
     font-size: 0.95rem;
@@ -201,6 +208,11 @@ const toc = headings.filter((h) => h.depth === 2);
     background: var(--surface-2);
     padding: 0.1em 0.35em;
     border-radius: 6px;
+  }
+
+  .prose :global(pre code) {
+    padding: 0;
+    background: transparent;
   }
 
   .prose :global(pre) {

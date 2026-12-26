@@ -1,0 +1,92 @@
+---
+import type { Locale } from '../i18n/config';
+interface Props { locale: Locale }
+const fr = Astro.props.locale === 'fr';
+---
+<section class="card finder" data-search-ignore data-finder aria-label="Rangefind">
+  <form role="search">
+    <label for="site-search">{fr ? 'Rechercher sur ce site' : 'Search this site'}</label>
+    <div class="row">
+      <input type="search" id="site-search" required maxlength="120" autocomplete="off" placeholder={fr ? 'Un sujet en français ou en anglais' : 'A topic in English or French'} />
+      <button class="btn btn-accent" type="submit">{fr ? 'Rechercher' : 'Search'}</button>
+    </div>
+  </form>
+  <div class="examples">
+    {fr ? 'Essayez' : 'Try'}
+    {['Rangefind', 'MCP', fr ? 'agents IA' : 'AI agents', 'OpenStreetMap'].map(q =>
+      <button type="button" class="chip">{q}</button>)}
+  </div>
+  <p role="status" aria-live="polite"></p>
+  <ol></ol>
+  <small>{fr ? 'Recherche locale dans le navigateur avec' : 'Searched in your browser with'} <a href="https://rangefind.dev/">Rangefind</a> · EN + FR</small>
+  <noscript>{fr ? 'Activez JavaScript pour lancer une recherche.' : 'Enable JavaScript for search.'}</noscript>
+</section>
+<script>
+  import type { WasmSearch } from 'rangefind';
+  const fr = document.documentElement.lang.startsWith('fr');
+  const root = document.querySelector<HTMLElement>('[data-finder]')!;
+  const form = root.querySelector('form')!;
+  const input = root.querySelector('input')!;
+  const status = root.querySelector<HTMLElement>('[role=status]')!;
+  const list = root.querySelector('ol')!;
+  const modulePath = '/rangefind/rangefind_wasm.mjs';
+  let engine: WasmSearch | undefined;
+  let pending = false;
+  root.querySelectorAll('.examples button').forEach(button => {
+    button.addEventListener('click', () => {
+      input.value = button.textContent ?? '';
+      form.requestSubmit();
+    });
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const q = input.value.trim();
+    if (pending || !q) return;
+    pending = true;
+    root.querySelectorAll('button').forEach(b => b.disabled = true);
+    input.readOnly = true;
+    status.textContent = fr ? 'Recherche en cours…' : 'Searching…';
+    list.replaceChildren();
+    try {
+      const { createSearch } = await import(/* @vite-ignore */ modulePath);
+      const search: WasmSearch = engine ??= await createSearch({ baseUrl: '/rangefind/' });
+      const { results } = await search.search({ q, size: 8 });
+      for (const { title, url } of results) {
+        const link = document.createElement('a');
+        if (!/^\/(?!\/)/.test(url) || new URL(url, location.href).origin !== location.origin) continue;
+        link.href = url;
+        link.textContent = title;
+        link.dataset.track = 'rangefind_result';
+        const item = document.createElement('li');
+        item.append(link, url.startsWith('/fr/') ? ' · FR' : ' · EN');
+        list.append(item);
+      }
+      const analytics = window as typeof window & { __gaLoaded?: boolean; gtag?: (...args: unknown[]) => void };
+      if (analytics.__gaLoaded) {
+        analytics.gtag?.('event', 'rangefind_search', { has_results: list.children.length > 0 });
+      }
+      status.textContent = results.length
+        ? (fr ? 'Résultats affichés : ' : 'Results shown: ') + list.children.length
+        : (fr ? 'Aucun résultat. Essayez un autre terme.' : 'No results. Try another term.');
+    } catch {
+      status.textContent = fr ? 'Recherche indisponible. Réessayez plus tard.' : 'Search unavailable. Please try again later.';
+    } finally {
+      pending = false;
+      input.readOnly = false;
+      root.querySelectorAll('button').forEach(b => b.disabled = false);
+    }
+  });
+</script>
+<style>
+  .finder { display:grid; gap:1rem; margin-block:2rem; border-top:3px solid var(--accent); }
+  label { display:block; font-weight:650; margin-bottom:.65rem; font-size:var(--step-1); }
+  .examples,.row { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
+  .examples,small,li { color:var(--muted); font-size:var(--step--1); }
+  input { flex:1 1 15rem; min-width:0; padding:.75rem 1rem; font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line-strong); border-radius:var(--radius-full); }
+  .row button { flex:auto; }
+  .chip { cursor:pointer; min-height:34px; }
+  .chip:hover { border-color:var(--accent); color:var(--accent); }
+  ol :global(li) { margin-left:1.25rem; padding:.4rem 0; }
+  ol :global(li a) { font-size:var(--step-0); }
+  :is(ol,p):empty { display:none; }
+</style>

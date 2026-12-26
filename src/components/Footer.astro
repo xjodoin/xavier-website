@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { CONTACT_EMAIL, homePath, privacyPath, rssPath, type Locale } from '../i18n/config';
+import { projectPath, CONTACT_EMAIL, homePath, privacyPath, rssPath, type Locale } from '../i18n/config';
 import { services, servicePath, ui } from '../i18n/content';
 
 interface Props {
@@ -37,6 +37,7 @@ const year = new Date().getFullYear();
       <ul>
         <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
         <li><a href="https://www.linkedin.com/in/xjodoin" rel="me noopener" target="_blank">LinkedIn</a></li>
+        <li><a href={projectPath[locale]} data-track="rangefind_case">Rangefind · {locale === 'fr' ? 'Étude de cas' : 'Case study'}</a></li>
         <li><a href="https://github.com/xjodoin" rel="me noopener" target="_blank">GitHub</a></li>
         <li><a href="https://huggingface.co/xjodoin" rel="me noopener" target="_blank">Hugging Face</a></li>
         <li><a href={rssPath[locale]}>RSS</a></li>

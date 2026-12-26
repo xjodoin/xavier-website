@@ -78,6 +78,7 @@ const graph = [
     email: `mailto:${CONTACT_EMAIL}`,
     knowsLanguage: ['en', 'fr'],
     knowsAbout: [
+      'Search engines', 'Information retrieval', 'Rust', 'WebAssembly', 'OpenStreetMap',
       'Artificial intelligence',
       'AI agents',
       'Large language models',
@@ -141,6 +142,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
 window.__loadAnalytics=function(){if(window.__gaLoaded)return;window.__gaLoaded=true;
 gtag('consent','update',{analytics_storage:'granted'});
+if(window.__gaConfigured)return;window.__gaConfigured=true;
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${analyticsId}';document.head.appendChild(s);
 gtag('js',new Date());gtag('config','${analyticsId}',{anonymize_ip:true});};
 try{if(localStorage.getItem('consent')==='granted')window.__loadAnalytics();}catch(e){}})();`

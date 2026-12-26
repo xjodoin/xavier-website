@@ -605,10 +605,10 @@ export const products: Product[] = [
     name: 'Rangefind',
     href: 'https://rangefind.dev',
     body: {
-      en: 'Static search for large sites with no search server: the browser queries a packed index over HTTP range requests. Powers a planet-scale OpenStreetMap index.',
-      fr: "Recherche statique pour les grands sites, sans serveur de recherche : le navigateur interroge un index compact par requêtes HTTP Range. Propulse un index OpenStreetMap à l'échelle planétaire."
+      en: 'I built this open-source search engine for websites and OpenStreetMap. Try it on my articles or connect an AI agent through MCP.',
+      fr: "J’ai créé ce moteur de recherche libre pour les sites Web et OpenStreetMap. Essayez-le sur mes articles ou branchez-y un agent IA avec MCP."
     },
-    stack: ['JavaScript', 'Cloudflare R2', 'Search']
+    stack: ['Rust', 'WebAssembly', 'OpenStreetMap', 'MCP']
   }
 ];
 

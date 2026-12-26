@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { SITE_LASTMOD, absolute, blogPostPath, htmlLang, privacyPath, type Locale } from '../i18n/config';
+import { projectPath, SITE_LASTMOD, absolute, blogPostPath, htmlLang, privacyPath, type Locale } from '../i18n/config';
 import { services, servicePath } from '../i18n/content';
 
 type Entry = { loc: string; alternates?: Partial<Record<Locale, string>>; lastmod?: Date; priority: number };
@@ -8,6 +8,7 @@ type Entry = { loc: string; alternates?: Partial<Record<Locale, string>>; lastmo
 export const GET: APIRoute = async () => {
   const pairs: Partial<Record<Locale, string>>[] = [
     { en: '/', fr: '/fr/' },
+    projectPath,
     ...services.map((s) => ({ en: servicePath(s, 'en'), fr: servicePath(s, 'fr') })),
     { en: privacyPath.en, fr: privacyPath.fr },
     { en: '/blog/', fr: '/fr/blogue/' },

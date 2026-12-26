@@ -1,4 +1,5 @@
 ---
+import SiteSearch from './SiteSearch.astro';
 import Icon from './Icon.astro';
 import type { CollectionEntry } from 'astro:content';
 import type { Locale } from '../i18n/config';
@@ -23,6 +24,7 @@ const fmt = new Intl.DateTimeFormat(fr ? 'fr-CA' : 'en-CA', { year: 'numeric', m
           : 'Practical guides on artificial intelligence for Québec and Canadian SMBs: custom AI agents, workflow automation, custom models and Law 25.'}
       </p>
     </header>
+    <SiteSearch locale={locale} />
     <ul class="posts">
       {posts.map((post) => (
         <li>

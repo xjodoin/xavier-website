@@ -31,7 +31,7 @@ export const availableLanguages = [
 export const productSchemas = (locale: Locale) =>
   products.map((p) => ({
     '@type': 'SoftwareApplication',
-    '@id': `${p.href}#app`,
+    '@id': p.name === 'Rangefind' ? 'https://rangefind.dev/#app' : `${p.href}#app`,
     name: p.name,
     url: p.href,
     description: p.body[locale],

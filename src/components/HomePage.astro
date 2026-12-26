@@ -1,5 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
+import SiteSearch from './SiteSearch.astro';
+import { projectPath } from '../i18n/config';
 import Icon from './Icon.astro';
 import AgentFlow from './AgentFlow.astro';
 import Faq from './Faq.astro';
@@ -191,6 +193,11 @@ const others = products.filter((p) => !p.featured);
           <ul class="chip-list">
             {p.stack.map((s) => <li class="chip">{s}</li>)}
           </ul>
+          {p.name === 'Rangefind' && (
+            <a class="link-arrow" href={projectPath[locale]} data-track="rangefind_case">
+              {locale === 'fr' ? 'Étude de cas et démo' : 'Case study and demo'} <Icon name="arrow" size={18} />
+            </a>
+          )}
           <a class="link-arrow" href={p.href} target="_blank" rel="noopener">
             {new URL(p.href).hostname} <Icon name="arrow-up-right" size={18} />
           </a>
@@ -236,6 +243,7 @@ const others = products.filter((p) => !p.featured);
       <p class="eyebrow">{c.oss.eyebrow}</p>
       <h2 id="oss-title" class="h-section">{c.oss.title}</h2>
     </header>
+    <SiteSearch locale={locale} />
     <ul class="oss reveal">
       {openSource.map((o) => (
         <li>

@@ -1,6 +1,6 @@
 export const SITE_URL = 'https://xavierjodoin.com';
 export const CONTACT_EMAIL = 'hello@xavierjodoin.com';
-export const SITE_LASTMOD = new Date('2026-12-09T12:00:00Z');
+export const SITE_LASTMOD = new Date('2026-12-26T12:00:00Z');
 export const BOOKING_URL = (import.meta.env.PUBLIC_BOOKING_URL ?? '').trim();
 export const hasBookingUrl = Boolean(BOOKING_URL);
 
@@ -10,6 +10,7 @@ export const locales: Locale[] = ['en', 'fr'];
 export const htmlLang: Record<Locale, string> = { en: 'en-CA', fr: 'fr-CA' };
 export const ogLocale: Record<Locale, string> = { en: 'en_CA', fr: 'fr_CA' };
 
+export const projectPath = { en: '/projects/rangefind/', fr: '/fr/projets/rangefind/' };
 export const homePath: Record<Locale, string> = { en: '/', fr: '/fr/' };
 export const llmsPath: Record<Locale, string> = { en: '/llms.txt', fr: '/fr/llms.txt' };
 export const rssPath: Record<Locale, string> = { en: '/rss.xml', fr: '/fr/rss.xml' };

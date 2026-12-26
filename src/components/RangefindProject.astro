@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteSearch from './SiteSearch.astro';
+import { absolute, blogPostPath, bookingHref, homePath, projectPath, htmlLang, type Locale } from '../i18n/config';
+import { productSchemas, webPage } from '../i18n/schema';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const fr = locale === 'fr';
+const path = projectPath[locale];
+const title = fr ? 'Rangefind, mon moteur de recherche libre en Rust' : 'Rangefind, my open-source search engine in Rust';
+const description = fr
+  ? 'Je suis Xavier Jodoin, créateur de Rangefind à Montréal. Essayez la recherche bilingue et voyez comment le navigateur interroge des fichiers statiques.'
+  : 'I’m Xavier Jodoin, the Montréal developer behind Rangefind. Try bilingual search and see how the browser retrieves results from static files.';
+const articles = (await getCollection('blog', p => !p.data.noindex && p.data.lang === locale && !!p.data.translationKey?.startsWith('rangefind-')))
+  .sort((a,b) => a.data.translationKey!.localeCompare(b.data.translationKey!));
+const software = productSchemas(locale).find(p => p.name === 'Rangefind')!;
+const schema = [
+  ...webPage({ path, title, description, locale, crumbs: [{ name: 'Xavier Jodoin', path: homePath[locale] }, { name:'Rangefind', path }] }),
+  software,
+  {
+    '@type':'TechArticle', headline:title, description, url:absolute(path), inLanguage:htmlLang[locale],
+    author:{ '@id':absolute('/#person') }, about:{ '@id':software['@id'] },
+    mainEntityOfPage:{ '@id':absolute(path) + '#webpage' }, datePublished:'2026-12-26'
+  }
+];
+---
+<BaseLayout title={title + ' | Xavier Jodoin'} description={description} locale={locale} path={path} alternates={projectPath} type="article" schema={schema}>
+  <article class="section container">
+    <header class="section-head">
+      <p class="eyebrow">{fr ? 'Étude de cas' : 'Case study'} · Xavier Jodoin · Montréal</p>
+      <h1 class="h-section">{fr ? 'Rangefind, un moteur de recherche sans serveur dédié' : 'Rangefind, a search engine without a search server'}</h1>
+      <p class="lead">{fr
+        ? 'J’ai créé Rangefind pour qu’un site puisse publier son moteur de recherche aussi simplement qu’une page Web. Essayez-le sur mes articles et mes services dans les deux langues.'
+        : 'I built Rangefind so a site could publish its search engine as easily as a web page. Try it on my articles and services in English and French.'}</p>
+    </header>
+    <SiteSearch locale={locale} />
+    <div class="steps">
+      { (fr ? ['Rust prépare l’index', 'HTTP livre des fragments', 'Le navigateur classe les pages'] :
+          ['Rust builds the index', 'HTTP delivers byte ranges', 'The browser ranks pages']).map((step,i) =>
+        <div><span>0{i+1}</span>{step}</div>)}
+    </div>
+    {fr ? (<>
+      <h2>Que se passe-t-il quand vous tapez « MCP »?</h2>
+      <p>Quand je publie ce site Astro, je parcours les pages du plan du site. Je donne plus de poids aux titres qu’au corps du texte. Le programme écrit en Rust regroupe les références aux pages dans des fichiers que j’héberge avec le site.</p>
+      <p>Le navigateur trouve la portion de l’index qui correspond au terme, demande les octets utiles et classe les résultats. Pour les requêtes simples, un lecteur JavaScript suffit. Les recherches plus complexes peuvent charger le moteur Rust compilé en WebAssembly. Une recherche répétée profite du cache.</p>
+      <h2>Quel est le coût de la première recherche?</h2>
+      <p>J’ai testé 51 titres dans 10 000 extraits de Wikipédia en français. Le candidat à la version 1.6.0 de Rangefind a classé la bonne page en tête 51 fois. La première requête a pris 9,6 ms en médiane dans Chrome sur un M4 Pro avec un serveur local. Le test exclut la latence Internet. La démo ci-dessus utilise la version 1.7.1 et un autre corpus.</p>
+      <h2>Des pages Web aux cartes et aux agents IA</h2>
+      <p>Pour OpenStreetMap, je répartis les données par région afin de limiter la zone à parcourir. La couverture locale varie. Pour un agent IA, je peux exposer un index nommé avec MCP et demander à l’agent de citer la page retenue. Je garde les documents confidentiels hors de l’index public.</p>
+      <p>Ce choix convient aux contenus publiés par lots. Pour des stocks qui changent à chaque vente, je vérifierais la quantité dans le système de commande avant de faire une promesse au client.</p>
+    </>) : (<>
+      <h2>What happens when you type “MCP”?</h2>
+      <p>When I publish this Astro site, I read the pages listed in its sitemap. I give a title match more weight than a mention in the body. The Rust builder groups references to those pages into files I host alongside the site.</p>
+      <p>Your browser locates the relevant portion of the index, requests the bytes it needs and ranks the matches. A compact JavaScript reader handles simple queries. More complex searches can load the Rust engine compiled to WebAssembly. A repeat search can reuse cached data.</p>
+      <h2>What does the first search cost?</h2>
+      <p>I tested 51 titles against 10,000 French Wikipedia excerpts. The Rangefind 1.6.0 release candidate ranked the right article first 51 times. Median first search time was 9.6 ms in Chrome on an M4 Pro using a local server. That excludes internet latency. The demo above runs 1.7.1 on a different collection.</p>
+      <h2>From pages to maps and AI agents</h2>
+      <p>For OpenStreetMap I partition the data by region to narrow the area each query has to cover. Local coverage varies. For an AI agent I can expose a named index through MCP and ask the agent to cite the page it used. I keep confidential documents out of the public index.</p>
+      <p>This design suits material published in batches. For stock that changes with every sale, I would check the order system before promising availability to a customer.</p>
+    </>)}
+    <nav aria-label="Rangefind">
+      <a href="https://github.com/xjodoin/rangefind" data-track="rangefind_source">GitHub ↗</a>
+      <a href="https://rangefind.dev/docs/benchmarks/">{fr ? 'Mesures et méthode' : 'Results and methodology'} ↗</a>
+      <a href="https://rangefind.dev/map/">{fr ? 'Carte interactive' : 'Live map'} ↗</a>
+      <a href="https://rangefind.dev/docs/cli-mcp/">MCP ↗</a>
+    </nav>
+    <h2>{fr ? 'Carnet de développement' : 'Engineering notes'}</h2>
+    <ul>{articles.map(p => <li><a href={blogPostPath(locale, p.slug)} data-track="rangefind_article">{p.data.title}</a></li>)}</ul>
+    <aside class="card">
+      <h2>{fr ? 'Quels documents votre équipe cherche-t-elle tous les jours?' : 'What does your team look up every day?'}</h2>
+      <p>{fr ? 'Apportez trois questions typiques. On verra ensemble comment vérifier les réponses et les sources.' : 'Bring three real questions. We’ll work through how to check the answers and their sources.'}</p>
+      <a class="btn btn-accent" href={bookingHref(locale)} data-track="book_call">{fr ? 'Réserver un appel de 30 minutes' : 'Book a 30-minute call'}</a>
+    </aside>
+  </article>
+</BaseLayout>
+<style>
+  article { max-width:880px; }
+  h2 { font-size:var(--step-2); margin:2rem 0 1rem; }
+  p { color:var(--ink-2); margin-bottom:1rem; }
+  .section-head,.section-head p { margin-bottom:0; }
+  .steps,nav { display:flex; gap:1rem; flex-wrap:wrap; }
+  .steps div { flex:1 1 12rem; border-top:1px solid var(--line-strong); padding-top:.7rem; font-weight:600; }
+  span { display:block; color:var(--accent); font-family:var(--font-mono); margin-bottom:.35rem; }
+  nav { margin:1.5rem 0; }
+  ul { list-style:none; }
+  li a { display:block; border-top:1px solid var(--line); padding:.85rem 0; }
+  aside { margin-top:2.5rem; }
+  aside h2 { margin-top:0; }
+</style>
