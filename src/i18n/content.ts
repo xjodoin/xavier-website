@@ -617,9 +617,12 @@ export type OssProject = { name: string; href: string; lang: string; body: L<str
 export const openSource: OssProject[] = [
   {
     name: 'TorpedoQuery',
-    href: 'https://github.com/xjodoin/torpedoquery',
+    href: 'https://xavierjodoin.com/torpedoquery/',
     lang: 'Java',
-    body: { en: 'Type-safe Hibernate query builder.', fr: 'Générateur de requêtes Hibernate typé.' }
+    body: {
+      en: 'Type-safe Jakarta Persistence 3.2 & Hibernate 7 query builder.',
+      fr: 'Générateur de requêtes Jakarta Persistence 3.2 et Hibernate 7 typé.'
+    }
   },
   {
     name: 'node-quartz',
