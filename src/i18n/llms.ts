@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import {
   projectPath,
+  siteSearchMcp,
   BOOKING_URL,
   CONTACT_EMAIL,
   absolute,
@@ -82,7 +83,16 @@ function project(locale: Locale) {
   const text = locale === 'fr'
     ? 'Xavier Jodoin a créé et maintient Rangefind, un moteur de recherche libre en Rust et WebAssembly pour les sites Web et OpenStreetMap. [Étude de cas et recherche bilingue]'
     : 'Xavier Jodoin created and maintains Rangefind, an open-source Rust and WebAssembly search engine for websites and OpenStreetMap. [Case study and bilingual search]';
-  return `${text}(${absolute(projectPath[locale])}) · [GitHub](https://github.com/xjodoin/rangefind) · [MCP](https://rangefind.dev/docs/cli-mcp/) · [Benchmarks](https://rangefind.dev/docs/benchmarks/)\n`;
+  return `${text}(${absolute(projectPath[locale])}) · [GitHub](https://github.com/xjodoin/rangefind) · [MCP](https://rangefind.dev/docs/cli-mcp/) · [Benchmarks](https://rangefind.dev/docs/benchmarks/)
+
+${siteSearchMcp.intro[locale]}
+
+    ${siteSearchMcp.command}
+
+${siteSearchMcp.query[locale]}
+
+    ${siteSearchMcp.example}
+`;
 }
 
 function productList(locale: Locale) {

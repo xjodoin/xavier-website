@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteSearch from './SiteSearch.astro';
-import { absolute, blogPostPath, bookingHref, homePath, projectPath, htmlLang, type Locale } from '../i18n/config';
+import { absolute, blogPostPath, bookingHref, homePath, projectPath, siteSearchMcp, htmlLang, type Locale } from '../i18n/config';
 import { productSchemas, webPage } from '../i18n/schema';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -59,6 +59,11 @@ const schema = [
       <p>For OpenStreetMap I partition the data by region to narrow the area each query has to cover. Local coverage varies. For an AI agent I can expose a named index through MCP and ask the agent to cite the page it used. I keep confidential documents out of the public index.</p>
       <p>This design suits material published in batches. For stock that changes with every sale, I would check the order system before promising availability to a customer.</p>
     </>)}
+    <h2>{fr ? 'Interroger ce site avec MCP' : 'Search this site through MCP'}</h2>
+    <p>{siteSearchMcp.intro[locale]}</p>
+    <pre><code>{siteSearchMcp.command}</code></pre>
+    <p>{siteSearchMcp.query[locale]}</p>
+    <pre><code>{siteSearchMcp.example}</code></pre>
     <nav aria-label="Rangefind">
       <a href="https://github.com/xjodoin/rangefind" data-track="rangefind_source">GitHub ↗</a>
       <a href="https://rangefind.dev/docs/benchmarks/">{fr ? 'Mesures et méthode' : 'Results and methodology'} ↗</a>
@@ -75,7 +80,8 @@ const schema = [
   </article>
 </BaseLayout>
 <style>
-  article { max-width:880px; }
+  article.container { max-width:920px; }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:1rem; background:var(--surface-2); border-radius:var(--radius); margin-bottom:1rem; font-size:var(--step--1); }
   h2 { font-size:var(--step-2); margin:2rem 0 1rem; }
   p { color:var(--ink-2); margin-bottom:1rem; }
   .section-head,.section-head p { margin-bottom:0; }
