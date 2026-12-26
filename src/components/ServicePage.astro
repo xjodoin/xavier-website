@@ -1,4 +1,5 @@
 ---
+import RangefindProof from './RangefindProof.astro';
 import Icon from './Icon.astro';
 import Faq from './Faq.astro';
 import { CONTACT_EMAIL, bookingHref, gmailCompose, hasBookingUrl, homePath, mailto, type Locale } from '../i18n/config';
@@ -41,14 +42,14 @@ const L = {
     <div class="svc-hero__grid">
       <div>
         <p class="eyebrow">{L.eyebrow}</p>
-        <h1 class="svc-hero__title">{s.h1[locale]}</h1>
+        <h1 class="svc-hero__title" data-search-topic={s.name[locale]}>{s.h1[locale]}</h1>
         <p class="svc-hero__tagline serif">{s.tagline[locale]}</p>
       </div>
       <div class="svc-hero__side">
         <p class="lead">{s.intro[locale]}</p>
         <div class="svc-hero__actions">
           <a class="btn btn-accent" href={ctaHref} data-track="book_call" {...ctaExternal}>
-            {c.hero.primary}
+            {hasBookingUrl ? c.hero.primary : (fr ? 'Demander un appel gratuit' : 'Request a free call')}
             <Icon name="arrow" size={18} />
           </a>
           <a class="btn btn-ghost" href="#how">{L.secondary}</a>
@@ -93,6 +94,7 @@ const L = {
         </article>
       ))}
     </div>
+    {s.id !== 'models' && <RangefindProof locale={locale} context={s.id} />}
   </div>
 </section>
 

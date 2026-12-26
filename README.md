@@ -70,7 +70,9 @@ responses, and try an unknown term to exercise the WebAssembly fallback.
 Compare complete 28-day windows in GA4. On rangefind.dev inspect
 `creator_click` by page. On xavierjodoin.com compare session sources
 rangefind.dev, github.com and AI referrals by landing page and language.
-Review `rangefind_case`, `rangefind_article`, `rangefind_search`,
+Compare `article_service_click` and `case_service_click` by source page,
+language and destination to see which articles and case studies lead to
+services. Review `rangefind_case`, `rangefind_article`, `rangefind_search`,
 `rangefind_result` and `rangefind_source` alongside `book_call` and
 `email_click`. Search terms are excluded. Contact clicks indicate intent.
 Count confirmed inquiries separately.

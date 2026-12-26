@@ -257,11 +257,21 @@ s.setAttribute('data-cf-beacon',JSON.stringify({token:'${cfBeaconToken}'}));docu
 
   // Consent-gated CTA click tracking (only fires when GA4 consent was granted)
   document.addEventListener('click', (event) => {
-    const target = (event.target as Element | null)?.closest<HTMLElement>('[data-track]');
+    const target = (event.target as Element | null)?.closest<HTMLElement>('[data-track], [data-blog-post] a[href]');
     if (!target) return;
+    let eventName = target.dataset.track;
+    // Markdown links and the related services list use the same consent gate as CTA buttons.
+    if (!eventName && target instanceof HTMLAnchorElement) {
+      if (target.origin === location.origin && /^\/(fr\/)?services\//.test(target.pathname)) {
+        eventName = 'article_service_click';
+      } else if (target.protocol === 'mailto:') {
+        eventName = 'email_click';
+      }
+    }
+    if (!eventName) return;
     const w = window as unknown as { __gaLoaded?: boolean; gtag?: (...args: unknown[]) => void };
     if (!w.__gaLoaded || typeof w.gtag !== 'function') return;
-    w.gtag('event', target.dataset.track, {
+    w.gtag('event', eventName, {
       link_text: target.textContent?.trim().slice(0, 80) ?? '',
       link_url: (target as HTMLAnchorElement).href ?? '',
       page_path: location.pathname,

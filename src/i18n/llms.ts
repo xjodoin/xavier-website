@@ -74,7 +74,7 @@ function serviceList(locale: Locale) {
     .map((s) => {
       const other: Locale = locale === 'fr' ? 'en' : 'fr';
       const facts = s.facts[locale].map((f) => `${f.label}: ${f.value}`).join(' · ');
-      return `- [${s.name[locale]}](${absolute(servicePath(s, locale))}): ${s.summary[locale]} (${facts}). ${locale === 'fr' ? 'Anglais' : 'French'}: [${s.name[other]}](${absolute(servicePath(s, other))}).`;
+      return `- [${s.h1[locale]}](${absolute(servicePath(s, locale))}): ${s.summary[locale]} (${facts}). ${locale === 'fr' ? 'Anglais' : 'French'}: [${s.h1[other]}](${absolute(servicePath(s, other))}).`;
     })
     .join('\n');
 }
@@ -181,10 +181,16 @@ export async function buildLlmsFullTxt() {
   for (const s of services) {
     for (const loc of ['en', 'fr'] as const) {
       out.push(
-        `## Service (${loc.toUpperCase()}): ${s.name[loc]}\n\nURL: ${absolute(servicePath(s, loc))}\n`
+        `## Service (${loc.toUpperCase()}): ${s.h1[loc]}\n\nURL: ${absolute(servicePath(s, loc))}\n`
       );
       out.push(`${s.facts[loc].map((f) => `- **${f.label}:** ${f.value}`).join('\n')}\n`);
       out.push(`${s.intro[loc]}\n`);
+      if (s.id !== 'models') {
+        const label = loc === 'fr'
+          ? 'Rangefind, le moteur libre créé par Xavier Jodoin pour la recherche bilingue et les agents IA via MCP'
+          : 'Rangefind, the open-source engine Xavier Jodoin built for bilingual search and AI agents via MCP';
+        out.push(`[${label}](${absolute(projectPath[loc])})\n`);
+      }
       out.push(`### ${s.problemTitle[loc]}\n\n${s.problems[loc].map((x) => `- ${x}`).join('\n')}\n`);
       out.push(`### ${s.useCasesTitle[loc]}\n\n${s.useCases[loc].map((u) => `- **${u.title}:** ${u.body}`).join('\n')}\n`);
       out.push(`### ${s.deliverablesTitle[loc]}\n\n${s.deliverables[loc].map((x) => `- ${x}`).join('\n')}\n`);

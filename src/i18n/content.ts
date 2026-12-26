@@ -262,23 +262,23 @@ export const services: Service[] = [
     },
     seo: {
       en: {
-        title: "Montréal AI Consultant for SMBs | Xavier Jodoin",
+        title: 'Independent AI Consultant in Montreal | Xavier Jodoin',
         description:
-          "Independent Montréal AI consultant: map your workflows, rank AI automation opportunities, choose tools, plan for Law 25 and get a clear roadmap."
+          'I help Québec small businesses decide what to automate. Get a budget and plan for one workflow, from email triage to custom AI agents. Free 30-minute call.'
       },
       fr: {
-        title: "Consultant en IA à Montréal pour PME | Xavier Jodoin",
+        title: 'Consultant IA indépendant à Montréal pour PME | Xavier Jodoin',
         description:
-          "Consultant IA indépendant à Montréal : cartographie des processus, occasions d’automatisation priorisées, choix d’outils, Loi 25 et feuille de route."
+          'Je vous aide à choisir quoi automatiser dans votre PME au Québec. Obtenez un plan chiffré pour un premier projet IA. Appel gratuit de 30 minutes.'
       }
     },
     h1: {
-      en: 'AI consulting for Montréal and Québec businesses',
-      fr: 'Consultation en intelligence artificielle pour les entreprises de Montréal et du Québec'
+      en: 'Independent AI consultant in Montreal for small businesses',
+      fr: 'Consultant IA indépendant à Montréal pour PME'
     },
     intro: {
-      en: 'Most companies do not need an AI strategy deck. They need someone who understands both the technology and the day-to-day work to point at the three or four places where AI will make a measurable difference, and to say plainly where it will not. That is what this engagement delivers.',
-      fr: "La plupart des entreprises n'ont pas besoin d'une présentation sur la stratégie IA. Elles ont besoin de quelqu'un qui comprend à la fois la technologie et le travail au quotidien, capable de pointer les trois ou quatre endroits où l'IA fera une différence mesurable, et de dire franchement où elle n'en fera pas. C'est ce que propose ce mandat."
+      en: 'I’m Xavier Jodoin. I help Québec businesses in English and French. Show me one slow process. We’ll compare simple automation with a custom AI agent, estimate the time saved and price a pilot.',
+      fr: 'Je suis Xavier Jodoin, consultant en intelligence artificielle. Avec votre équipe, en français ou en anglais, je compare une automatisation simple à un agent IA sur mesure. On estime ensemble les gains et le coût du projet pilote.'
     },
     problemTitle: { en: 'Good reasons to start here', fr: 'De bonnes raisons de commencer ici' },
     problems: {
@@ -297,7 +297,7 @@ export const services: Service[] = [
     useCases: {
       en: [
         { title: '1. Discovery interviews', body: 'Short conversations with the people who do the work, to see where time and errors actually go.' },
-        { title: '2. Workflow map', body: 'A simple map of your key processes, the tools involved and the hand-offs between people.' },
+        { title: '2. Workflow map', body: 'For example, we follow a quote request from the shared inbox to the CRM and mark each field your team types twice.' },
         { title: '3. Opportunity ranking', body: 'Each idea scored on time saved, risk, cost and effort, so the first project is an easy yes.' },
         { title: '4. Tool and build decisions', body: 'Buy, configure or build: which existing products fit, and where custom work is justified.' },
         { title: '5. Data and privacy review', body: 'What data each idea touches, where it would be processed, and what Québec’s Law 25 requires.' },
@@ -305,7 +305,7 @@ export const services: Service[] = [
       ],
       fr: [
         { title: '1. Entrevues de découverte', body: 'De courtes conversations avec les personnes qui font le travail, pour voir où vont vraiment le temps et les erreurs.' },
-        { title: '2. Carte des processus', body: 'Une carte simple de vos processus clés, des outils utilisés et des transferts entre les personnes.' },
+        { title: '2. Carte des processus', body: 'Par exemple, on suit une demande de soumission de la boîte de réception partagée au CRM pour repérer chaque champ que votre équipe saisit deux fois.' },
         { title: '3. Priorisation des occasions', body: 'Chaque idée est évaluée selon le temps gagné, le risque, le coût et l’effort, pour que le premier projet soit une évidence.' },
         { title: '4. Choix des outils', body: 'Acheter, configurer ou développer : quels produits existants conviennent, et où un développement sur mesure se justifie.' },
         { title: '5. Données et confidentialité', body: 'Les données touchées par chaque idée, où elles seraient traitées et ce qu’exige la Loi 25 du Québec.' },
@@ -319,14 +319,14 @@ export const services: Service[] = [
         'A ranked list of AI opportunities with estimated effort and payback',
         'Recommendations on tools, vendors and what to build',
         'A usage policy for generative AI tools adapted to your team',
-        'A concrete pilot proposal with success criteria'
+        'A pilot proposal with a budget and a test, such as minutes per quote and the number of corrections before approval'
       ],
       fr: [
         'Un rapport écrit que votre direction peut lire en vingt minutes',
         "Une liste priorisée d'occasions IA avec l'effort et le rendement estimés",
         'Des recommandations sur les outils, les fournisseurs et ce qui doit être développé',
         "Une politique d'utilisation des outils d'IA générative adaptée à votre équipe",
-        'Une proposition de projet pilote concrète avec des critères de réussite'
+        'Un projet pilote chiffré avec des critères à mesurer, comme le temps par soumission et le nombre de corrections avant approbation'
       ]
     },
     proofTitle: { en: 'Why my advice is practical', fr: 'Pourquoi mes conseils sont concrets' },
@@ -344,11 +344,13 @@ export const services: Service[] = [
     },
     faq: {
       en: [
+        { q: 'How do you price an AI consulting engagement?', a: 'The first 30 minutes are free. After reviewing one process, the systems involved and the privacy requirements, I propose an hourly rate or a fixed fee for the 1–2 week review. You decide separately whether to fund a pilot.' },
         { q: 'Do we need to be technical?', a: 'No. The engagement is designed for owners and managers. The report explains every recommendation in plain language.' },
         { q: 'Is this only for large companies?', a: 'No. It is designed for small and mid-sized businesses, from a handful of employees to a few hundred.' },
         { q: 'Can you work on site?', a: 'Yes, in the Greater Montréal area. Elsewhere in Québec and Canada the work is done remotely, with on-site visits when useful.' }
       ],
       fr: [
+        { q: 'Comment fixez-vous le prix d’un mandat de consultation IA?', a: 'Les 30 premières minutes sont gratuites. Après avoir examiné un processus, les systèmes concernés et les exigences de confidentialité, je propose un tarif horaire ou un forfait pour l’analyse de 1 à 2 semaines. Vous décidez ensuite si vous souhaitez financer le projet pilote.' },
         { q: 'Faut-il avoir des connaissances techniques?', a: 'Non. Le mandat est pensé pour les propriétaires et gestionnaires. Le rapport explique chaque recommandation en langage clair.' },
         { q: 'Est-ce seulement pour les grandes entreprises?', a: "Non. C'est conçu pour les PME, de quelques employés à quelques centaines." },
         { q: 'Pouvez-vous travailler sur place?', a: 'Oui, dans le Grand Montréal. Ailleurs au Québec et au Canada, le travail se fait à distance, avec des visites au besoin.' }
@@ -668,7 +670,7 @@ export const home = {
           "Montréal AI consultant helping Québec SMBs put AI to work: custom AI agents, workflow automation and custom models. Bilingual. Free 30-minute call."
     },
     hero: {
-      eyebrow: 'Software architect & AI consultant · Montréal, Québec',
+      eyebrow: 'Independent AI consultant · Montréal, Québec',
       titleA: 'AI that does',
       titleEm: 'real work',
       titleB: 'for small teams.',
@@ -768,7 +770,7 @@ export const home = {
           "Consultant en intelligence artificielle à Montréal : agents IA, automatisation des processus et modèles sur mesure pour les PME du Québec. Appel gratuit."
     },
     hero: {
-      eyebrow: 'Architecte logiciel et consultant en IA · Montréal, Québec',
+      eyebrow: 'Consultant IA indépendant · Montréal, Québec',
       titleA: "De l'IA qui fait",
       titleEm: 'du vrai travail',
       titleB: 'pour les PME.',

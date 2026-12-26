@@ -1,8 +1,8 @@
 ---
-title: "Loi 25 et IA générative : ce que les PME du Québec doivent savoir"
-description: "ChatGPT, Copilot, agents IA : les obligations de la Loi 25 à connaître avant d'utiliser l'IA avec des renseignements personnels, et une liste de vérification simple pour les PME."
+title: "Loi 25 et IA générative en PME • 9 points à vérifier"
+description: "Peut-on utiliser ChatGPT avec des données clients? Un exemple de demande de retour et neuf vérifications pour protéger les renseignements personnels au Québec."
 publishDate: "2026-11-05"
-updatedDate: "2026-12-09"
+updatedDate: "2026-12-26"
 lang: fr
 translationKey: "law-25-generative-ai"
 tags:
@@ -11,17 +11,17 @@ tags:
   - business
 ---
 
-Vos employés utilisent probablement déjà ChatGPT, Copilot ou Gemini pour rédiger des courriels, résumer des documents ou analyser des chiffriers. C'est une excellente nouvelle pour la productivité. Mais dès qu'un **renseignement personnel** (le nom d'un client, son adresse, son dossier, la situation d'un employé) se retrouve dans un de ces outils, la Loi 25 s'applique.
+**Peut-on utiliser ChatGPT pour répondre à un client?** Commencez par isoler la question qui ne nécessite aucun renseignement personnel. Si la tâche exige l’accès au dossier client, examinez d’abord le but de cet accès, les permissions et le lieu de traitement des données avec la personne responsable de la protection des renseignements personnels.
 
-Voici ce qu'une PME québécoise doit savoir, en langage clair.
+**Exemple.** Une cliente joint sa facture et demande si elle peut retourner un produit encore emballé après 15 jours. Donnez à l’assistant la politique de retour publique et la question générale. Gardez la facture, le nom et le numéro de commande dans votre système. Un membre de l’équipe vérifie la date d’achat et les exceptions avant de répondre.
 
-> Cet article vulgarise la loi pour aider à poser les bonnes questions. Il ne constitue pas un avis juridique; pour votre situation précise, consultez un avocat ou la Commission d'accès à l'information du Québec (CAI).
+> **Vous souhaitez examiner un cas semblable?** Je suis Xavier Jodoin, consultant IA indépendant à Montréal. [Découvrez comment je cartographie les flux de données de votre PME](/fr/services/consultation-ia/) ou [demandez un appel gratuit de 30 minutes](mailto:hello@xavierjodoin.com).
+
+Ce guide fournit de l’information générale. Pour un avis adapté à votre situation, consultez un avocat ou la Commission d’accès à l’information du Québec (CAI).
 
 ## La Loi 25 en bref
 
-La *Loi modernisant des dispositions législatives en matière de protection des renseignements personnels*, appelée Loi 25, a modifié la loi québécoise sur le secteur privé. Ses obligations sont entrées en vigueur par étapes entre septembre 2022 et septembre 2024. Elle s'applique à **toutes les entreprises** qui recueillent, utilisent ou communiquent des renseignements personnels au Québec, peu importe leur taille.
-
-Un renseignement personnel, c'est tout renseignement qui concerne une personne physique et permet de l'identifier, directement ou indirectement : nom, courriel, numéro de téléphone, historique d'achats, notes dans un dossier client, etc.
+La [loi québécoise sur la protection des renseignements personnels dans le secteur privé](https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1), modifiée par la Loi 25, s’applique généralement lorsqu’une entreprise traite des renseignements qui permettent d’identifier une personne directement ou indirectement. Pensez à vérifier les requêtes, les pièces jointes et les journaux. Les articles 3.3, 12.1 et 17 portent sur les projets informatiques, les décisions automatisées et les communications hors Québec.
 
 ## Les cinq obligations qui touchent directement l'IA
 
@@ -35,7 +35,7 @@ La loi exige une EFVP pour tout projet d'acquisition, de développement ou de re
 
 ### 3. La communication à l'extérieur du Québec
 
-La plupart des grands modèles d'IA sont hébergés hors Québec, souvent aux États-Unis. Avant de communiquer des renseignements personnels à l'extérieur du Québec, l'entreprise doit évaluer si ces renseignements y bénéficieront d'une **protection adéquate**, notamment au regard de leur sensibilité, de la finalité et des mesures contractuelles en place. C'est le point le plus souvent oublié avec l'IA générative.
+Avant de communiquer des renseignements personnels hors Québec, réalisez une EFVP. Tenez compte de la sensibilité des renseignements, du but de la communication, des garanties contractuelles et du régime juridique applicable à destination. L’évaluation doit établir que la protection sera adéquate. Une entente écrite doit tenir compte des résultats et des mesures convenues pour atténuer les risques.
 
 ### 4. Les décisions fondées exclusivement sur un traitement automatisé
 
@@ -47,14 +47,15 @@ C'est une raison de plus pour garder une **approbation humaine** dans vos agents
 
 Vous devez informer les personnes de la façon dont leurs renseignements sont utilisés, notamment par une politique de confidentialité publiée en termes simples sur votre site, et obtenir un consentement valable quand la loi l'exige. Les témoins (*cookies*) et autres technologies de suivi sur un site Web en font partie.
 
-## Les sanctions
+## Que faire en cas d’incident?
 
-La CAI peut imposer des sanctions administratives pécuniaires pouvant atteindre 10 millions de dollars ou 2 % du chiffre d'affaires mondial, et les amendes pénales peuvent aller jusqu'à 25 millions de dollars ou 4 % du chiffre d'affaires mondial. Pour une PME, le risque le plus concret reste toutefois l'incident de confidentialité : une fuite qu'il faut déclarer, et la perte de confiance des clients qui l'accompagne.
+Tenez un registre des incidents de confidentialité. Si un incident présente un risque de préjudice sérieux, avisez rapidement la CAI et les personnes concernées conformément aux articles 3.5 à 3.8 de la loi.
 
 ## Les bonnes pratiques avec ChatGPT, Copilot et compagnie
 
 - **Utiliser des comptes d'entreprise, pas des comptes personnels.** Les offres « entreprise » ou « équipe » des principaux fournisseurs prévoient généralement que vos données ne servent pas à entraîner leurs modèles, et offrent des contrôles d'administration. Vérifiez les conditions de votre fournisseur.
-- **Anonymiser par défaut.** Pour résumer un dossier ou rédiger une réponse, remplacez les noms et identifiants par des repères (« Client A »). Dans bien des cas, le modèle n'a pas besoin de savoir *qui*.
+- **Limiter les données.** Même sans nom, une combinaison de détails peut permettre d’identifier quelqu’un. Faites vos premiers essais avec des exemples fictifs.
+
 - **Adopter une politique d'utilisation interne.** Une page suffit : quels outils sont approuvés, quelles données sont interdites, qui contacter en cas de doute.
 - **Choisir l'endroit où les données sont traitées.** Plusieurs fournisseurs offrent maintenant des régions infonuagiques au Canada. Pour les données les plus sensibles, des modèles qui roulent localement, dans vos propres locaux, sont aussi une option réaliste.
 - **Journaliser.** Pour un agent IA, chaque action doit être consignée : ce qu'il a lu, ce qu'il a produit, qui a approuvé.
@@ -73,8 +74,6 @@ Avant de brancher un outil d'IA sur des renseignements personnels, assurez-vous 
 8. Notre politique de confidentialité mentionne cet usage.
 9. Notre équipe connaît la politique d'utilisation interne de l'IA.
 
-## En résumé
+## Commencer par une question fréquente
 
-La Loi 25 n'interdit pas l'IA, loin de là. Elle demande de savoir **quelles données vont où, pour quoi faire, et avec quelles protections**. Bien pensé dès le départ, un projet d'IA conforme n'est pas beaucoup plus long à mettre en place, et il est nettement plus facile à défendre devant un client, un partenaire ou la CAI.
-
-C'est d'ailleurs la première étape de chacun de mes mandats de [consultation en intégration de l'IA](/fr/services/consultation-ia/) : cartographier les données touchées par chaque idée avant d'écrire une seule ligne de code. Si vous voulez faire cet exercice pour votre entreprise, [écrivez-moi](mailto:hello@xavierjodoin.com).
+Choisissez une question qui revient souvent. Distinguez les faits dont l’assistant a besoin de ceux que votre équipe peut vérifier séparément. Revoyez cette liste avec la personne responsable de la protection des renseignements personnels avant de brancher une boîte de courriel.
