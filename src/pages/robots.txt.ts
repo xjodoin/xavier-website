@@ -15,6 +15,7 @@ export const GET: APIRoute = () => {
     `# LLMs (EN): ${absolute('/llms.txt')}`,
     `# LLMs (FR): ${absolute('/fr/llms.txt')}`,
     `# Full text: ${absolute('/llms-full.txt')}`,
+    `# TorpedoQuery LLMs: ${absolute('/torpedoquery/llms.txt')}`,
     '',
     'User-agent: *',
     'Allow: /',
